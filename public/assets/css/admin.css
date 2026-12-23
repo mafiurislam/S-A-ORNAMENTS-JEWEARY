@@ -1,0 +1,270 @@
+/* ==========================================================================
+   S A ORNAMENTS - Colourful Luxury Admin Dashboard Stylesheet
+   ========================================================================== */
+
+:root {
+    --ad-sidebar-bg: #171717;
+    --ad-sidebar-hover: #24211C;
+    --ad-gold: #C9A24A;
+    --ad-champagne: #E8D7AE;
+    --ad-ivory: #FAF8F2;
+    --ad-beige: #F4EFE5;
+    --ad-text: #292929;
+    --ad-sidebar-width: 272px;
+}
+
+body.ad-body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #F6F5F0;
+    color: var(--ad-text);
+    overflow-x: hidden;
+}
+
+.font-cinzel {
+    font-family: 'Cinzel', Georgia, serif;
+}
+
+/* Sidebar */
+.ad-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.ad-sidebar {
+    width: var(--ad-sidebar-width);
+    background: linear-gradient(180deg, #171717 0%, #1F1B14 100%);
+    color: #EAE3D2;
+    flex-shrink: 0;
+    border-right: 1px solid rgba(201, 162, 74, 0.35);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 1045;
+}
+
+.ad-sidebar-brand {
+    padding: 1.35rem 1.25rem;
+    border-bottom: 1px solid rgba(201, 162, 74, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ad-sidebar-nav {
+    padding: 1rem 0.85rem;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.ad-nav-group-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--ad-gold);
+    padding: 0.9rem 0.75rem 0.35rem;
+}
+
+.ad-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0.65rem 0.9rem;
+    border-radius: 10px;
+    color: #D7CEBA;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-bottom: 3px;
+    transition: all 0.24s ease;
+}
+
+.ad-nav-link i {
+    width: 18px;
+    text-align: center;
+    color: var(--ad-gold);
+    transition: transform 0.24s ease;
+}
+
+.ad-nav-link:hover {
+    background: var(--ad-sidebar-hover);
+    color: #fff;
+    transform: translateX(3px);
+}
+
+.ad-nav-link.active {
+    background: linear-gradient(135deg, rgba(201, 162, 74, 0.25), rgba(232, 215, 174, 0.14));
+    color: var(--ad-champagne);
+    border: 1px solid rgba(201, 162, 74, 0.45);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.ad-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ad-topbar {
+    background: #ffffff;
+    border-bottom: 1px solid #EAE2CE;
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.ad-content {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+/* Colourful Jewel-Toned Stat Cards */
+.ad-stat-card {
+    border-radius: 16px;
+    padding: 1.35rem 1.35rem;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 10px 25px rgba(23, 23, 23, 0.09);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+    height: 100%;
+}
+
+.ad-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(23, 23, 23, 0.14);
+}
+
+.ad-stat-card::after {
+    content: '';
+    position: absolute;
+    right: -18px;
+    bottom: -18px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.ad-stat-gold {
+    background: linear-gradient(135deg, #D4AC51 0%, #9E7722 100%);
+}
+
+.ad-stat-emerald {
+    background: linear-gradient(135deg, #16986E 0%, #0E6347 100%);
+}
+
+.ad-stat-ruby {
+    background: linear-gradient(135deg, #C73358 0%, #8A1B37 100%);
+}
+
+.ad-stat-sapphire {
+    background: linear-gradient(135deg, #2B6BC2 0%, #18427D 100%);
+}
+
+.ad-stat-amethyst {
+    background: linear-gradient(135deg, #7E43B3 0%, #52247B 100%);
+}
+
+.ad-stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.ad-card {
+    background: #fff;
+    border: 1px solid #EAE2CE;
+    border-radius: 16px;
+    box-shadow: 0 6px 22px rgba(23, 23, 23, 0.04);
+}
+
+.ad-card-header {
+    padding: 1.1rem 1.35rem;
+    border-bottom: 1px solid #F1EBDD;
+    background: linear-gradient(90deg, #FAF8F2 0%, #ffffff 100%);
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}
+
+.ad-btn-gold {
+    background: linear-gradient(135deg, #C9A24A 0%, #DFBF72 55%, #A6812C 100%);
+    color: #171717;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    padding: 0.58rem 1.2rem;
+    transition: all 0.25s ease;
+}
+
+.ad-btn-gold:hover {
+    color: #171717;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(201, 162, 74, 0.35);
+}
+
+.ad-thumb {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #E8D7AE;
+    background: #FAF8F2;
+}
+
+.ad-preview-box {
+    border: 2px dashed #D6C394;
+    border-radius: 12px;
+    background: #FAF8F2;
+    padding: 0.75rem;
+    text-align: center;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.ad-preview-box img {
+    max-height: 180px;
+    max-width: 100%;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.ad-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1040;
+}
+
+@media (max-width: 991.98px) {
+    .ad-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+    }
+    .ad-sidebar.show {
+        transform: translateX(0);
+    }
+    .ad-sidebar-backdrop.show {
+        display: block;
+    }
+}
