@@ -6,20 +6,18 @@ use App\Models\Banner;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ShowcaseSection;
+use App\Support\AutoSetup;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 class CatalogueController extends Controller
 {
     public function home(Request $request): View
     {
-        try {
-            if (!Schema::hasTable('banners') || !Schema::hasTable('products') || !Schema::hasTable('categories')) {
-                return view('public.setup-required');
-            }
-        } catch (\Throwable $e) {
-            return view('public.setup-required');
+        if (!AutoSetup::ensureDatabaseReady()) {
+            return $this->renderStarterFallbackHome();
         }
 
         $banners = Banner::active()
@@ -98,6 +96,21 @@ class CatalogueController extends Controller
 
     public function collections(Request $request): View
     {
+        if (!AutoSetup::ensureDatabaseReady()) {
+            $starterProducts = $this->starterProductsCollection();
+            $products = new LengthAwarePaginator($starterProducts, $starterProducts->count(), 16, 1);
+            $categories = collect([
+                new Category(['name' => 'Rings', 'slug' => 'rings']),
+                new Category(['name' => 'Earrings', 'slug' => 'earrings']),
+                new Category(['name' => 'Bracelets', 'slug' => 'bracelets']),
+                new Category(['name' => 'Nose Wear', 'slug' => 'nose-wear']),
+            ]);
+            $categorySlug = '';
+            $onlyNew = false;
+
+            return view('public.collections', compact('categories', 'products', 'categorySlug', 'onlyNew'));
+        }
+
         $categories = Category::active()
             ->withCount(['products' => fn ($q) => $q->active()])
             ->orderBy('sort_order')
@@ -133,9 +146,26 @@ class CatalogueController extends Controller
         ));
     }
 
-    public function show(Product $product): View
+    public function show(string $slug): View
     {
-        $product->load(['category', 'images']);
+        if (!AutoSetup::ensureDatabaseReady()) {
+            $product = $this->starterProductBySlug($slug);
+            if (!$product) {
+                abort(404);
+            }
+            $galleryUrls = $product->galleryUrls();
+            $generalRows = $product->generalInformationRows();
+            $specificationRows = $product->specificationRows();
+
+            return view('public.product-detail', compact(
+                'product',
+                'galleryUrls',
+                'generalRows',
+                'specificationRows'
+            ));
+        }
+
+        $product = Product::with(['category', 'images'])->where('slug', $slug)->firstOrFail();
 
         if (!$product->is_active || !$product->category || !$product->category->is_active) {
             abort(404);
@@ -155,6 +185,10 @@ class CatalogueController extends Controller
 
     public function about(): View
     {
+        if (!AutoSetup::ensureDatabaseReady()) {
+            return view('public.about', ['categoriesCount' => 9, 'productsCount' => 12]);
+        }
+
         $categoriesCount = Category::active()->count();
         $productsCount = Product::active()->whereHas('category', fn ($q) => $q->active())->count();
 
@@ -164,5 +198,70 @@ class CatalogueController extends Controller
     public function contact(): View
     {
         return view('public.contact');
+    }
+
+    private function starterProductsCollection(): Collection
+    {
+        return collect([
+            new Product(['name' => 'Infinia Sculpted Gold Ring', 'slug' => 'infinia-sculpted-gold-ring', 'product_code' => 'SAO-RG-101', 'badge_text' => 'BEST SELLER', 'main_image' => 'products/kisna-ring-3.jpg', 'video_path' => 'products/kisna-ring-video.mp4', 'metal_type' => 'Yellow Gold', 'gold_purity' => '18K (750)', 'gross_weight' => 3.450, 'hallmark_info' => 'BIS 750 Certified']),
+            new Product(['name' => 'Aurelia Floral Diamond Earrings', 'slug' => 'aurelia-floral-diamond-earrings', 'product_code' => 'SAO-ER-102', 'badge_text' => 'TRENDING', 'main_image' => 'products/kisna-earring-1.jpg', 'video_path' => 'products/kisna-earring-video.mp4', 'metal_type' => 'Yellow Gold', 'gold_purity' => '18K (750)', 'gross_weight' => 4.210, 'diamond_weight' => 0.420, 'hallmark_info' => 'BIS 750 & IGI Certified']),
+            new Product(['name' => 'Celeste Diamond & Gold Bracelet', 'slug' => 'celeste-diamond-gold-bracelet', 'product_code' => 'SAO-BR-103', 'badge_text' => 'BEST SELLER', 'main_image' => 'products/kisna-bracelet-1.jpg', 'video_path' => 'products/kisna-bracelet-video.mp4', 'metal_type' => 'Yellow Gold', 'gold_purity' => '18K (750)', 'gross_weight' => 11.650, 'diamond_weight' => 0.850, 'hallmark_info' => 'BIS 750 Certified']),
+            new Product(['name' => 'Noor Solitaire Diamond Nose Pin', 'slug' => 'noor-solitaire-diamond-nose-pin', 'product_code' => 'SAO-NW-104', 'badge_text' => 'EXCLUSIVE', 'main_image' => 'products/kisna-nosepin-1.jpg', 'video_path' => 'products/kisna-nosepin-video.mp4', 'metal_type' => 'Yellow Gold', 'gold_purity' => '18K (750)', 'gross_weight' => 0.850, 'diamond_weight' => 0.120, 'hallmark_info' => 'BIS 750 Certified']),
+        ]);
+    }
+
+    private function starterProductBySlug(string $slug): ?Product
+    {
+        return $this->starterProductsCollection()->firstWhere('slug', $slug);
+    }
+
+    private function renderStarterFallbackHome(): View
+    {
+        $banners = collect([
+            new Banner(['banner_name' => 'Mangalsutra Banner', 'desktop_image' => 'banners/kisna-banner-1.jpg', 'mobile_image' => 'banners/kisna-banner-1.jpg', 'button_link' => '#our-products']),
+            new Banner(['banner_name' => 'Festive Offer Banner', 'desktop_image' => 'banners/kisna-banner-2.jpg', 'mobile_image' => 'banners/kisna-banner-2.jpg', 'button_link' => '#our-products']),
+        ]);
+
+        $categories = collect([
+            new Category(['name' => 'Rings', 'slug' => 'rings', 'image' => 'categories/rings.jpg']),
+            new Category(['name' => 'Earrings', 'slug' => 'earrings', 'image' => 'categories/earrings.jpg']),
+            new Category(['name' => 'Pendants', 'slug' => 'pendants', 'image' => 'categories/pendants.jpg']),
+            new Category(['name' => 'Bangles', 'slug' => 'bangles', 'image' => 'categories/bangles.jpg']),
+            new Category(['name' => 'Bracelets', 'slug' => 'bracelets', 'image' => 'categories/bracelets.jpg']),
+            new Category(['name' => 'Mangalsutra', 'slug' => 'mangalsutra', 'image' => 'categories/mangalsutra.jpg']),
+            new Category(['name' => 'Necklace', 'slug' => 'necklace', 'image' => 'categories/necklace.jpg']),
+            new Category(['name' => 'Nose Wear', 'slug' => 'nose-wear', 'image' => 'categories/nosewear.jpg']),
+            new Category(['name' => 'Chain', 'slug' => 'chain', 'image' => 'categories/chain.jpg']),
+        ]);
+
+        $starterProducts = $this->starterProductsCollection();
+
+        $bestsellers = $starterProducts;
+        $ourProducts = new LengthAwarePaginator($starterProducts, $starterProducts->count(), 12, 1);
+        $categorySlug = '';
+
+        $discoverSpecial = collect([
+            'top_left' => new ShowcaseSection(['slot_key' => 'top_left', 'title' => "MEN'S STUDS", 'image_path' => 'showcase/discover-studs.jpg', 'link_url' => '#our-products']),
+            'top_mid' => new ShowcaseSection(['slot_key' => 'top_mid', 'title' => 'BUY PENDANTS', 'image_path' => 'showcase/discover-pendant.jpg', 'link_url' => '#our-products']),
+            'bottom_wide' => new ShowcaseSection(['slot_key' => 'bottom_wide', 'title' => "MEN'S KADA & BRACELETS", 'image_path' => 'showcase/discover-kada.jpg', 'link_url' => '#our-products']),
+            'right_tall' => new ShowcaseSection(['slot_key' => 'right_tall', 'title' => 'EXPLORE 9KT & FINE JEWELLERY', 'image_path' => 'showcase/discover-9kt.jpg', 'link_url' => '#our-products']),
+        ]);
+
+        $exploreCollections = collect([
+            new ShowcaseSection(['title' => 'Vienna Collection', 'image_path' => 'showcase/collection-vienna.jpg', 'link_url' => '#our-products']),
+            new ShowcaseSection(['title' => 'Esme Collection', 'image_path' => 'showcase/collection-esme.jpg', 'link_url' => '#our-products']),
+            new ShowcaseSection(['title' => 'Mangalyam Collection', 'image_path' => 'showcase/collection-mangalyam.jpg', 'link_url' => '#our-products']),
+            new ShowcaseSection(['title' => 'Nura Collection', 'image_path' => 'showcase/collection-nura.jpg', 'link_url' => '#our-products']),
+        ]);
+
+        return view('public.home', compact(
+            'banners',
+            'categories',
+            'bestsellers',
+            'ourProducts',
+            'categorySlug',
+            'discoverSpecial',
+            'exploreCollections'
+        ));
     }
 }

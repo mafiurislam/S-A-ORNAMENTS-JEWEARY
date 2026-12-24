@@ -5,7 +5,6 @@ namespace App\Providers;
 use App\Models\CompanySetting;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -15,11 +14,11 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->scoped('company.settings', function () {
             try {
-                if (Schema::hasTable('company_settings')) {
+                if (\App\Support\AutoSetup::ensureDatabaseReady() || Schema::hasTable('company_settings')) {
                     return CompanySetting::current();
                 }
             } catch (\Throwable $e) {
-                // Fallback during initial setup before DB migration
+                // Fallback when database isn't initialized yet
             }
 
             return new CompanySetting([
@@ -28,7 +27,15 @@ class AppServiceProvider extends ServiceProvider
                 'phone' => '62943 69976',
                 'email' => 'Bhaiazim10@gmail.com',
                 'address' => 'Place Road, Mama Sahab Temple, Rajkot, Gujarat, India.',
+                'logo_path' => 'company/sa-ornaments-logo.png',
+                'favicon_path' => 'company/sa-ornaments-logo.png',
                 'copyright_text' => '© ' . date('Y') . ' S A ORNAMENTS. All Rights Reserved.',
+                'theme_preset' => 'kisna_royal',
+                'primary_color' => '#221361',
+                'secondary_color' => '#E4A92C',
+                'surface_color' => '#F3F1FE',
+                'background_color' => '#FFFFFF',
+                'dark_text_color' => '#1E1930',
             ]);
         });
     }
@@ -37,14 +44,6 @@ class AppServiceProvider extends ServiceProvider
     {
         Schema::defaultStringLength(191);
         Paginator::useBootstrapFive();
-
-        if (
-            !app()->runningInConsole()
-            && str_starts_with((string) config('app.url'), 'https://')
-            && !in_array(request()->getHost(), ['127.0.0.1', 'localhost'], true)
-        ) {
-            URL::forceScheme('https');
-        }
 
         View::composer('*', function ($view) {
             $view->with('company', app('company.settings'));

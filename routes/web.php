@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Storage;
 // Public Showroom Digital Catalogue Routes
 Route::get('/', [CatalogueController::class, 'home'])->name('home');
 Route::get('/collections', [CatalogueController::class, 'collections'])->name('collections');
-Route::get('/jewellery/{product:slug}', [CatalogueController::class, 'show'])->name('product.show');
+Route::get('/jewellery/{slug}', [CatalogueController::class, 'show'])->name('product.show');
 Route::get('/about', [CatalogueController::class, 'about'])->name('about');
 Route::get('/contact', [CatalogueController::class, 'contact'])->name('contact');
 

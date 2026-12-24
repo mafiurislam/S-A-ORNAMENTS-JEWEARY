@@ -14,6 +14,8 @@ class AuthController extends Controller
 {
     public function showLogin(): View|RedirectResponse
     {
+        \App\Support\AutoSetup::ensureDatabaseReady();
+
         if (Auth::check() && Auth::user()->is_admin) {
             return redirect()->route('admin.dashboard');
         }
