@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\CompanySetting;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -36,6 +37,14 @@ class AppServiceProvider extends ServiceProvider
     {
         Schema::defaultStringLength(191);
         Paginator::useBootstrapFive();
+
+        if (
+            !app()->runningInConsole()
+            && str_starts_with((string) config('app.url'), 'https://')
+            && !in_array(request()->getHost(), ['127.0.0.1', 'localhost'], true)
+        ) {
+            URL::forceScheme('https');
+        }
 
         View::composer('*', function ($view) {
             $view->with('company', app('company.settings'));
