@@ -1,7 +1,9 @@
 {
+    "name": "sa-ornaments-catalogue",
+    "version": "1.0.0",
     "private": true,
     "scripts": {
-        "build": "node -e \"console.log('Prebuilt assets ready in public/assets')\"",
-        "dev": "node -e \"console.log('Prebuilt assets ready in public/assets')\""
+        "build": "echo Prebuilt assets ready in public/assets",
+        "dev": "echo Prebuilt assets ready in public/assets"
     }
 }

@@ -7,12 +7,21 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\ShowcaseSection;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class CatalogueController extends Controller
 {
     public function home(Request $request): View
     {
+        try {
+            if (!Schema::hasTable('banners') || !Schema::hasTable('products') || !Schema::hasTable('categories')) {
+                return view('public.setup-required');
+            }
+        } catch (\Throwable $e) {
+            return view('public.setup-required');
+        }
+
         $banners = Banner::active()
             ->orderBy('display_order')
             ->orderBy('id')
