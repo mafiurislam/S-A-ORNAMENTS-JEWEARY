@@ -28,10 +28,10 @@ if (file_exists($envFile) && is_writable($envFile)) {
 
 $sqliteDb = $rootDir . '/database/database.sqlite';
 $starterDb = $rootDir . '/database/starter.sqlite';
-if (!file_exists($sqliteDb)) {
+if (!file_exists($sqliteDb) || filesize($sqliteDb) === 0) {
     if (file_exists($starterDb)) {
         @copy($starterDb, $sqliteDb);
-    } else {
+    } elseif (!file_exists($sqliteDb)) {
         @touch($sqliteDb);
     }
 }
