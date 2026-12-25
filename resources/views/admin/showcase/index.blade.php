@@ -5,7 +5,7 @@
 @section('page_subtitle', 'Customize the Bento showcase tiles and 2x2 Explore Collections banners shown on the homepage')
 
 @section('content')
-    <div class="ad-card mb-4">
+    <div id="discover-special" class="ad-card mb-4">
         <div class="ad-card-header">
             <h5 class="mb-0 font-cinzel fw-bold"><i class="fa-solid fa-table-cells-large text-warning me-2"></i>Discover Special (Bento Showcase Cards)</h5>
         </div>
@@ -53,7 +53,7 @@
         </div>
     </div>
 
-    <div class="ad-card">
+    <div id="explore-collections" class="ad-card">
         <div class="ad-card-header">
             <h5 class="mb-0 font-cinzel fw-bold"><i class="fa-solid fa-images text-warning me-2"></i>Explore Collections (2x2 Wide Banners)</h5>
         </div>

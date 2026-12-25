@@ -28,8 +28,17 @@ class ProductController extends Controller
     {
         $search = trim((string) $request->query('search', ''));
         $categoryId = $request->query('category_id');
+        $categorySlug = trim((string) $request->query('category_slug', ''));
         $status = $request->query('status');
         $section = trim((string) $request->query('section', ''));
+
+        $activeCategory = null;
+        if ($categorySlug !== '') {
+            $activeCategory = Category::where('slug', $categorySlug)->first();
+            if ($activeCategory) {
+                $categoryId = $activeCategory->id;
+            }
+        }
 
         $query = Product::with('category');
 
@@ -67,6 +76,45 @@ class ProductController extends Controller
         $products = $query->orderBy('sort_order')->latest('id')->paginate(15)->withQueryString();
         $categories = Category::orderBy('sort_order')->orderBy('name')->get();
 
+        $sectionContext = match (true) {
+            $onlyNewArrivals => [
+                'title' => 'New Arrivals Showcase',
+                'subtitle' => 'Manage all jewellery designs highlighted as New Arrivals',
+                'create_params' => ['new_arrival' => 1],
+                'create_label' => 'Add New Arrival Design',
+            ],
+            $activeCategory !== null => [
+                'title' => $activeCategory->name . ' — Photos & Videos',
+                'subtitle' => 'View, upload MP4 videos, edit, or delete ' . $activeCategory->name . ' designs',
+                'create_params' => ['category_id' => $activeCategory->id, 'bestseller' => 1],
+                'create_label' => 'Add ' . $activeCategory->name . ' (Photo / Video)',
+            ],
+            $section === 'bestsellers' => [
+                'title' => 'BESTSELLERS Section',
+                'subtitle' => 'Manage jewellery photos & autoplay MP4 videos in the Bestsellers carousel',
+                'create_params' => ['bestseller' => 1],
+                'create_label' => 'Add Bestseller (Photo / Video)',
+            ],
+            $section === 'our_products' => [
+                'title' => 'OUR PRODUCTS Section',
+                'subtitle' => 'Manage jewellery cards displayed in the 4-column Our Products grid',
+                'create_params' => ['our_product' => 1],
+                'create_label' => 'Add to Our Products',
+            ],
+            $section === 'video' => [
+                'title' => 'Video Products (.MP4 Showcase)',
+                'subtitle' => 'All jewellery designs with autoplay showcase videos',
+                'create_params' => ['bestseller' => 1],
+                'create_label' => 'Upload New Video Product',
+            ],
+            default => [
+                'title' => 'All Jewellery Products',
+                'subtitle' => 'Full CRUD management for all photos, MP4 videos, and specifications',
+                'create_params' => [],
+                'create_label' => 'Add Photo / Video Product',
+            ],
+        };
+
         return view('admin.products.index', compact(
             'products',
             'categories',
@@ -74,18 +122,20 @@ class ProductController extends Controller
             'categoryId',
             'status',
             'section',
-            'onlyNewArrivals'
+            'onlyNewArrivals',
+            'sectionContext'
         ));
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
         $categories = Category::orderBy('sort_order')->orderBy('name')->get();
         $product = new Product([
+            'category_id' => $request->query('category_id'),
             'is_active' => true,
-            'is_our_product' => true,
-            'is_new_arrival' => false,
-            'is_bestseller' => false,
+            'is_our_product' => $request->boolean('our_product', true),
+            'is_new_arrival' => $request->boolean('new_arrival', false),
+            'is_bestseller' => $request->boolean('bestseller', false),
             'sort_order' => 0,
         ]);
 

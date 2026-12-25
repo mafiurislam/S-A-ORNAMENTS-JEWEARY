@@ -32,10 +32,10 @@ body.ad-body {
 
 .ad-sidebar {
     width: var(--ad-sidebar-width);
-    background: linear-gradient(180deg, #16102B 0%, #1F1429 55%, #171210 100%);
+    background: linear-gradient(180deg, #160E2E 0%, #271338 52%, #17101C 100%);
     color: #EAE3D2;
     flex-shrink: 0;
-    border-right: 2px solid rgba(201, 162, 74, 0.4);
+    border-right: 2px solid rgba(228, 169, 44, 0.5);
     display: flex;
     flex-direction: column;
     transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
@@ -43,61 +43,76 @@ body.ad-body {
 }
 
 .ad-sidebar-brand {
-    padding: 1.3rem 1.25rem;
-    border-bottom: 1px solid rgba(201, 162, 74, 0.28);
+    padding: 1.25rem 1.2rem;
+    border-bottom: 1px solid rgba(228, 169, 44, 0.3);
+    background: rgba(0, 0, 0, 0.22);
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
 .ad-sidebar-nav {
-    padding: 1rem 0.85rem;
+    padding: 0.9rem 0.8rem 1.4rem;
     flex: 1;
     overflow-y: auto;
 }
 
 .ad-nav-group-label {
-    font-size: 0.68rem;
+    font-size: 0.67rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.16em;
-    color: #E4A92C;
-    padding: 0.9rem 0.75rem 0.35rem;
+    color: #F4C452;
+    padding: 0.95rem 0.65rem 0.35rem;
 }
 
 .ad-nav-link {
     display: flex;
     align-items: center;
-    gap: 11px;
-    padding: 0.65rem 0.9rem;
-    border-radius: 10px;
-    color: #DFD8EC;
+    gap: 10px;
+    padding: 0.58rem 0.8rem;
+    border-radius: 12px;
+    color: #EAE4F7;
     text-decoration: none;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 500;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
     transition: all 0.24s ease;
 }
 
-.ad-nav-link i {
-    width: 18px;
-    text-align: center;
-    color: #E4A92C;
-    transition: transform 0.24s ease;
+.ad-nav-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
 }
 
+.ad-icon-gold { background: linear-gradient(135deg, #E4A92C, #B77E12); color: #171717; }
+.ad-icon-pink { background: linear-gradient(135deg, #E23874, #9E1C4B); }
+.ad-icon-emerald { background: linear-gradient(135deg, #1BB483, #0F6F4E); }
+.ad-icon-blue { background: linear-gradient(135deg, #3B82F6, #1D4ED8); }
+.ad-icon-purple { background: linear-gradient(135deg, #9333EA, #5B21B6); }
+.ad-icon-coral { background: linear-gradient(135deg, #F97316, #C2410C); }
+.ad-icon-teal { background: linear-gradient(135deg, #14B8A6, #0F766E); }
+
 .ad-nav-link:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.11);
     color: #fff;
-    transform: translateX(3px);
+    transform: translateX(4px);
 }
 
 .ad-nav-link.active {
-    background: linear-gradient(135deg, rgba(228, 169, 44, 0.28), rgba(139, 34, 82, 0.32));
-    color: #FFF3D1;
-    border: 1px solid rgba(228, 169, 44, 0.55);
-    font-weight: 600;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    background: linear-gradient(135deg, rgba(228, 169, 44, 0.28), rgba(226, 56, 116, 0.34));
+    color: #FFF4D2;
+    border: 1px solid rgba(228, 169, 44, 0.65);
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
 }
 
 .ad-main {

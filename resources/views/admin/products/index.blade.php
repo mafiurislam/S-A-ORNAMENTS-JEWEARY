@@ -1,17 +1,19 @@
 @extends('layouts.admin')
 
-@section('title', $onlyNewArrivals ? 'New Arrivals' : 'All Jewellery Products')
-@section('page_title', $onlyNewArrivals ? 'New Arrivals Management' : 'Jewellery Products (Photo & Video)')
-@section('page_subtitle', 'Filter by section or media type, upload photos/videos, and manage your catalogue')
+@section('title', $sectionContext['title'] ?? 'Jewellery Products')
+@section('page_title', $sectionContext['title'] ?? 'Jewellery Products')
+@section('page_subtitle', $sectionContext['subtitle'] ?? 'Manage photos, MP4 videos, and specifications')
 
 @section('content')
     <div class="ad-card mb-4">
         <div class="ad-card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <h5 class="mb-0 font-cinzel fw-bold">
-                {{ $onlyNewArrivals ? 'New Arrivals List' : 'All Products' }} ({{ $products->total() }})
-            </h5>
-            <a href="{{ route('admin.products.create') }}" class="btn ad-btn-gold btn-sm">
-                <i class="fa-solid fa-plus me-1"></i> Add Photo / Video Product
+            <div>
+                <h5 class="mb-0 font-cinzel fw-bold" style="color: #221361;">
+                    {{ $sectionContext['title'] }} ({{ $products->total() }})
+                </h5>
+            </div>
+            <a href="{{ route('admin.products.create', $sectionContext['create_params'] ?? []) }}" class="btn ad-btn-gold btn-sm">
+                <i class="fa-solid fa-plus me-1"></i> {{ $sectionContext['create_label'] ?? 'Add Photo / Video Product' }}
             </a>
         </div>
 
@@ -56,10 +58,10 @@
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light small text-uppercase">
                     <tr>
-                        <th>Jewellery Design</th>
+                        <th>Photo / Video Preview</th>
                         <th>Code</th>
                         <th>Category</th>
-                        <th>Sections & Media</th>
+                        <th>Homepage Sections</th>
                         <th>New Arrival</th>
                         <th>Status</th>
                         <th class="text-end">Actions</th>
@@ -75,6 +77,11 @@
                                     @else
                                         <div class="ad-thumb d-flex align-items-center justify-content-center"><i class="fa-solid fa-gem text-warning"></i></div>
                                     @endif
+
+                                    @if($product->video_url)
+                                        <video src="{{ $product->video_url }}" muted loop autoplay playsinline class="ad-thumb border-danger" title="Autoplay MP4 Video"></video>
+                                    @endif
+
                                     <div>
                                         <div class="fw-bold">{{ $product->name }}</div>
                                         @if($product->collection_name)
@@ -88,7 +95,7 @@
                             <td>
                                 <div class="d-flex flex-wrap gap-1">
                                     @if($product->video_url)
-                                        <span class="badge bg-danger-subtle text-danger rounded-pill"><i class="fa-solid fa-video me-1"></i>Video</span>
+                                        <span class="badge bg-danger-subtle text-danger rounded-pill"><i class="fa-solid fa-video me-1"></i>MP4 Video</span>
                                     @endif
                                     @if($product->is_bestseller)
                                         <span class="badge bg-primary-subtle text-primary rounded-pill">Bestsellers</span>
@@ -122,7 +129,7 @@
                                         <i class="fa-solid fa-eye"></i>
                                     </a>
                                 @endif
-                                <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-sm btn-outline-dark" title="Edit">
+                                <a href="{{ route('admin.products.edit', $product) }}" class="btn btn-sm btn-outline-dark" title="Edit Photo / Video / Details">
                                     <i class="fa-solid fa-pen"></i>
                                 </a>
                                 <form action="{{ route('admin.products.destroy', $product) }}" method="POST" class="d-inline" onsubmit="return confirm('Delete this jewellery product permanently?');">
@@ -137,7 +144,7 @@
                     @empty
                         <tr>
                             <td colspan="7" class="text-center py-5 text-muted">
-                                No jewellery products matched your criteria.
+                                No jewellery products matched this section yet. Click <strong>{{ $sectionContext['create_label'] ?? 'Add Photo / Video Product' }}</strong> above to upload one.
                             </td>
                         </tr>
                     @endforelse
