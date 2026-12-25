@@ -48,8 +48,7 @@ class AuthController extends Controller
 
             if (!$user || !Hash::check($validated['password'], $user->password)) {
                 return back()
-                    ->withInput($request->only('login'))
-                    ->withErrors(['login' => 'Invalid Admin ID / Email or password.']);
+                    ->withErrors(['login' => 'Invalid Username or password.']);
             }
 
             Auth::login($user, $request->boolean('remember'));

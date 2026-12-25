@@ -64,7 +64,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="login" class="form-label fw-semibold small text-uppercase text-muted">Admin ID or Email</label>
+                    <label for="login" class="form-label fw-semibold small text-uppercase text-muted">Username</label>
                     <div class="input-group">
                         <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-user-shield" style="color: #7B1E58;"></i></span>
                         <input type="text"
@@ -72,7 +72,7 @@
                                name="login"
                                value=""
                                class="form-control border-start-0 py-2 login-clean-input"
-                               placeholder="Enter Admin ID or Email"
+                               placeholder="Enter username"
                                autocomplete="off"
                                autocapitalize="none"
                                autocorrect="off"
