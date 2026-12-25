@@ -47,12 +47,21 @@ body.sa-body {
     border-bottom: 2px solid color-mix(in srgb, var(--sa-gold) 45%, transparent);
     box-shadow: 0 4px 20px rgba(34, 19, 97, 0.06);
     padding: 0.6rem 0;
-    transition: var(--sa-transition);
+    transform: translateY(0);
+    opacity: 1;
+    will-change: transform, opacity;
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, box-shadow 0.35s ease, padding 0.3s ease;
 }
 
 .sa-header-logo-only.is-scrolled {
     box-shadow: 0 10px 30px rgba(34, 19, 97, 0.12);
     padding: 0.45rem 0;
+}
+
+.sa-header-logo-only.is-hidden {
+    transform: translateY(-105%);
+    opacity: 0;
+    pointer-events: none;
 }
 
 .sa-header-inner {

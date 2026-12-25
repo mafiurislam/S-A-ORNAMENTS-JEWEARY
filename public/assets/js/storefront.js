@@ -5,9 +5,35 @@
 document.addEventListener('DOMContentLoaded', function () {
     const navbar = document.getElementById('saMainNavbar');
     if (navbar) {
-        const onScroll = () => navbar.classList.toggle('is-scrolled', window.scrollY > 20);
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
+        let lastScrollY = Math.max(0, window.scrollY || 0);
+        let ticking = false;
+        const hideThreshold = 90;
+        const deltaThreshold = 6;
+
+        const updateHeader = () => {
+            const currentY = Math.max(0, window.scrollY || 0);
+            navbar.classList.toggle('is-scrolled', currentY > 20);
+
+            if (currentY <= hideThreshold) {
+                navbar.classList.remove('is-hidden');
+            } else if (currentY > lastScrollY + deltaThreshold) {
+                navbar.classList.add('is-hidden');
+            } else if (currentY < lastScrollY - deltaThreshold) {
+                navbar.classList.remove('is-hidden');
+            }
+
+            lastScrollY = currentY;
+            ticking = false;
+        };
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateHeader);
+                ticking = true;
+            }
+        }, { passive: true });
+
+        updateHeader();
     }
 
     // Sync Hero Custom Indicators
