@@ -132,7 +132,6 @@ class Product extends Model
         };
 
         $push('Product Name', $this->name);
-        $push('Product Code', $this->product_code);
         $push('Category', $this->category?->name);
         $push('Collection Name', $this->collection_name);
         $push('Design Type', $this->design_type);

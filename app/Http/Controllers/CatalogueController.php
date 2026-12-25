@@ -156,12 +156,16 @@ class CatalogueController extends Controller
             $galleryUrls = $product->galleryUrls();
             $generalRows = $product->generalInformationRows();
             $specificationRows = $product->specificationRows();
+            $relatedProducts = $this->starterProductsCollection()
+                ->reject(fn ($p) => $p->slug === $product->slug)
+                ->take(4);
 
             return view('public.product-detail', compact(
                 'product',
                 'galleryUrls',
                 'generalRows',
-                'specificationRows'
+                'specificationRows',
+                'relatedProducts'
             ));
         }
 
@@ -174,12 +178,32 @@ class CatalogueController extends Controller
         $galleryUrls = $product->galleryUrls();
         $generalRows = $product->generalInformationRows();
         $specificationRows = $product->specificationRows();
+        $relatedProducts = Product::with('category')
+            ->active()
+            ->where('id', '!=', $product->id)
+            ->where('category_id', $product->category_id)
+            ->orderBy('sort_order')
+            ->latest('id')
+            ->take(4)
+            ->get();
+
+        if ($relatedProducts->isEmpty()) {
+            $relatedProducts = Product::with('category')
+                ->active()
+                ->where('id', '!=', $product->id)
+                ->whereHas('category', fn ($q) => $q->active())
+                ->orderBy('sort_order')
+                ->latest('id')
+                ->take(4)
+                ->get();
+        }
 
         return view('public.product-detail', compact(
             'product',
             'galleryUrls',
             'generalRows',
-            'specificationRows'
+            'specificationRows',
+            'relatedProducts'
         ));
     }
 
