@@ -23,6 +23,24 @@ document.addEventListener('DOMContentLoaded', function () {
         backdrop.addEventListener('click', closeSidebar);
     }
 
+    // Highlight ANY file input zone when a file is selected
+    document.querySelectorAll('input[type="file"]').forEach((input) => {
+        input.addEventListener('change', function () {
+            const zone = this.closest('.ad-upload-zone');
+            const badge = zone ? zone.querySelector('.ad-file-status') : null;
+            if (this.files && this.files.length > 0) {
+                if (zone) zone.classList.add('has-file');
+                if (badge) {
+                    const count = this.files.length;
+                    badge.textContent = count > 1
+                        ? `✓ ${count} files selected`
+                        : `✓ Selected: ${this.files[0].name}`;
+                    badge.classList.remove('d-none');
+                }
+            }
+        });
+    });
+
     // Live Image File Preview
     document.querySelectorAll('[data-preview-target]').forEach((input) => {
         const targetId = input.dataset.previewTarget;
@@ -37,6 +55,21 @@ document.addEventListener('DOMContentLoaded', function () {
                     previewImg.classList.remove('d-none');
                 };
                 reader.readAsDataURL(this.files[0]);
+            }
+        });
+    });
+
+    // Live Video File Preview
+    document.querySelectorAll('[data-video-preview-target]').forEach((input) => {
+        const targetId = input.dataset.videoPreviewTarget;
+        const previewVideo = document.getElementById(targetId);
+        if (!previewVideo) return;
+
+        input.addEventListener('change', function () {
+            if (this.files && this.files[0]) {
+                previewVideo.src = URL.createObjectURL(this.files[0]);
+                previewVideo.classList.remove('d-none');
+                previewVideo.load();
             }
         });
     });

@@ -35,10 +35,13 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold">Upload Category Image</label>
-                                <input type="file" name="image_file" accept=".jpg,.jpeg,.png,.webp" class="form-control mb-2" data-preview-target="categoryPreview">
-                                <label class="form-label small text-muted">Or Image URL</label>
-                                <input type="url" name="image_url" value="{{ old('image_url', filter_var($category->image, FILTER_VALIDATE_URL) ? $category->image : '') }}" class="form-control" placeholder="https://..." data-url-preview-target="categoryPreview">
+                                <div class="ad-upload-zone h-100">
+                                    <label class="form-label fw-semibold">Choose Category Photo</label>
+                                    <input type="file" name="image_file" accept=".jpg,.jpeg,.png,.webp" class="form-control mb-2" data-preview-target="categoryPreview">
+                                    <span class="badge bg-success-subtle text-success d-none mb-2 ad-file-status"></span>
+                                    <label class="form-label small text-muted mt-1">Or Image URL</label>
+                                    <input type="url" name="image_url" value="{{ old('image_url', filter_var($category->image, FILTER_VALIDATE_URL) ? $category->image : '') }}" class="form-control" placeholder="https://..." data-url-preview-target="categoryPreview">
+                                </div>
                             </div>
 
                             <div class="col-md-6">

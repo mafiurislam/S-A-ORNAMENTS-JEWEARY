@@ -1,8 +1,8 @@
 @extends('layouts.admin')
 
 @section('title', $onlyNewArrivals ? 'New Arrivals' : 'All Jewellery Products')
-@section('page_title', $onlyNewArrivals ? 'New Arrivals Management' : 'Jewellery Products')
-@section('page_subtitle', $onlyNewArrivals ? 'Products highlighted in the New Arrivals showcase' : 'Manage your complete showroom digital catalogue')
+@section('page_title', $onlyNewArrivals ? 'New Arrivals Management' : 'Jewellery Products (Photo & Video)')
+@section('page_subtitle', 'Filter by section or media type, upload photos/videos, and manage your catalogue')
 
 @section('content')
     <div class="ad-card mb-4">
@@ -11,14 +11,14 @@
                 {{ $onlyNewArrivals ? 'New Arrivals List' : 'All Products' }} ({{ $products->total() }})
             </h5>
             <a href="{{ route('admin.products.create') }}" class="btn ad-btn-gold btn-sm">
-                <i class="fa-solid fa-plus me-1"></i> Add New Product
+                <i class="fa-solid fa-plus me-1"></i> Add Photo / Video Product
             </a>
         </div>
 
         <div class="p-3 border-bottom bg-light bg-opacity-50">
             <form method="GET" action="{{ $onlyNewArrivals ? route('admin.products.new-arrivals') : route('admin.products.index') }}" class="row g-2 align-items-center">
-                <div class="col-md-4">
-                    <input type="text" name="search" value="{{ $search }}" class="form-control" placeholder="Search name, code, design no...">
+                <div class="col-md-3">
+                    <input type="text" name="search" value="{{ $search }}" class="form-control" placeholder="Search name or code...">
                 </div>
                 <div class="col-md-3">
                     <select name="category_id" class="form-select">
@@ -31,13 +31,21 @@
                     </select>
                 </div>
                 <div class="col-md-2">
+                    <select name="section" class="form-select">
+                        <option value="">All Sections</option>
+                        <option value="video" {{ ($section ?? '') === 'video' ? 'selected' : '' }}>Has Video (MP4)</option>
+                        <option value="bestsellers" {{ ($section ?? '') === 'bestsellers' ? 'selected' : '' }}>Bestsellers</option>
+                        <option value="our_products" {{ ($section ?? '') === 'our_products' ? 'selected' : '' }}>Our Products</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
                     <select name="status" class="form-select">
                         <option value="">All Status</option>
                         <option value="active" {{ $status === 'active' ? 'selected' : '' }}>Active</option>
                         <option value="inactive" {{ $status === 'inactive' ? 'selected' : '' }}>Inactive</option>
                     </select>
                 </div>
-                <div class="col-md-3 d-flex gap-2">
+                <div class="col-md-2 d-flex gap-2">
                     <button type="submit" class="btn btn-dark flex-grow-1"><i class="fa-solid fa-filter me-1"></i> Filter</button>
                     <a href="{{ $onlyNewArrivals ? route('admin.products.new-arrivals') : route('admin.products.index') }}" class="btn btn-outline-secondary">Reset</a>
                 </div>
@@ -51,7 +59,7 @@
                         <th>Jewellery Design</th>
                         <th>Code</th>
                         <th>Category</th>
-                        <th>Purity / Weight</th>
+                        <th>Sections & Media</th>
                         <th>New Arrival</th>
                         <th>Status</th>
                         <th class="text-end">Actions</th>
@@ -77,11 +85,18 @@
                             </td>
                             <td><span class="badge bg-light text-dark border">{{ $product->product_code }}</span></td>
                             <td class="small fw-semibold">{{ $product->category?->name ?? '—' }}</td>
-                            <td class="small text-muted">
-                                {{ $product->gold_purity ?: '—' }}
-                                @if($product->gross_weight)
-                                    <div>{{ rtrim(rtrim(number_format((float)$product->gross_weight, 3, '.', ''), '0'), '.') }} g</div>
-                                @endif
+                            <td>
+                                <div class="d-flex flex-wrap gap-1">
+                                    @if($product->video_url)
+                                        <span class="badge bg-danger-subtle text-danger rounded-pill"><i class="fa-solid fa-video me-1"></i>Video</span>
+                                    @endif
+                                    @if($product->is_bestseller)
+                                        <span class="badge bg-primary-subtle text-primary rounded-pill">Bestsellers</span>
+                                    @endif
+                                    @if($product->is_our_product)
+                                        <span class="badge bg-warning-subtle text-dark rounded-pill">Our Products</span>
+                                    @endif
+                                </div>
                             </td>
                             <td>
                                 <form action="{{ route('admin.products.toggle-new-arrival', $product) }}" method="POST" class="d-inline">

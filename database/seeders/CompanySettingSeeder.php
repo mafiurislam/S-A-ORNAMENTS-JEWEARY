@@ -15,6 +15,7 @@ class CompanySettingSeeder extends Seeder
                 'company_name' => 'S A ORNAMENTS',
                 'tagline' => 'Signature Gold, Polki & Fine Diamond Showroom',
                 'phone' => '62943 69976',
+                'whatsapp_number' => '62943 69976',
                 'email' => 'Bhaiazim10@gmail.com',
                 'address' => 'Place Road, Mama Sahab Temple, Rajkot, Gujarat, India.',
                 'logo_path' => 'company/sa-ornaments-logo.png',

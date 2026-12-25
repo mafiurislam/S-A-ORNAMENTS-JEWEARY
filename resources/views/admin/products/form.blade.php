@@ -215,43 +215,59 @@
                         <h5 class="mb-0 font-cinzel fw-bold"><i class="fa-solid fa-camera text-warning me-2"></i>Main Product Image</h5>
                     </div>
                     <div class="p-3">
-                        <div class="ad-preview-box mb-3">
-                            <img id="mainImagePreview"
-                                 src="{{ $product->main_image_url ?? '' }}"
-                                 alt="Main Preview"
-                                 class="{{ $product->main_image_url ? '' : 'd-none' }}">
-                            @if(!$product->main_image_url)
-                                <small class="text-muted">Upload JPG, JPEG, PNG or WEBP (Max 5MB)</small>
-                            @endif
+                        <div class="ad-upload-zone">
+                            <div class="ad-preview-box mb-3">
+                                <img id="mainImagePreview"
+                                     src="{{ $product->main_image_url ?? '' }}"
+                                     alt="Main Preview"
+                                     class="{{ $product->main_image_url ? '' : 'd-none' }}">
+                                @if(!$product->main_image_url)
+                                    <small class="text-muted">Upload JPG, JPEG, PNG or WEBP (Max 5MB)</small>
+                                @endif
+                            </div>
+
+                            <label class="form-label small fw-semibold">Choose Product Photo</label>
+                            <input type="file" name="main_image_file" accept=".jpg,.jpeg,.png,.webp" class="form-control mb-2" data-preview-target="mainImagePreview">
+                            <span class="badge bg-success-subtle text-success d-none mb-2 ad-file-status"></span>
+
+                            <label class="form-label small fw-semibold mt-2">Or Add Image URL</label>
+                            <input type="url" name="main_image_url" value="{{ old('main_image_url', filter_var($product->main_image, FILTER_VALIDATE_URL) ? $product->main_image : '') }}" class="form-control" placeholder="https://example.com/jewellery.jpg" data-url-preview-target="mainImagePreview">
                         </div>
-
-                        <label class="form-label small fw-semibold">Upload From Device</label>
-                        <input type="file" name="main_image_file" accept=".jpg,.jpeg,.png,.webp" class="form-control mb-3" data-preview-target="mainImagePreview">
-
-                        <label class="form-label small fw-semibold">Or Add Image URL</label>
-                        <input type="url" name="main_image_url" value="{{ old('main_image_url', filter_var($product->main_image, FILTER_VALIDATE_URL) ? $product->main_image : '') }}" class="form-control" placeholder="https://example.com/jewellery.jpg" data-url-preview-target="mainImagePreview">
                     </div>
                 </div>
 
                 <!-- Product Autoplay Video (MP4) -->
                 <div class="ad-card mb-4">
                     <div class="ad-card-header">
-                        <h5 class="mb-0 font-cinzel fw-bold"><i class="fa-solid fa-film text-warning me-2"></i>Product Showcase Video</h5>
+                        <h5 class="mb-0 font-cinzel fw-bold"><i class="fa-solid fa-film text-danger me-2"></i>Product Showcase Video</h5>
                     </div>
                     <div class="p-3">
-                        @if($product->video_url)
-                            <video src="{{ $product->video_url }}" controls muted playsinline class="w-100 rounded border mb-2" style="max-height: 170px;"></video>
-                            <div class="form-check mb-2">
-                                <input class="form-check-input" type="checkbox" name="remove_video" value="1" id="removeVideo">
-                                <label class="form-check-label small text-danger" for="removeVideo">Remove current video</label>
+                        <div class="ad-upload-zone">
+                            <div class="ad-preview-box mb-3" style="min-height: 120px;">
+                                <video id="productVideoPreview"
+                                       src="{{ $product->video_url ?? '' }}"
+                                       controls muted playsinline
+                                       class="w-100 rounded {{ $product->video_url ? '' : 'd-none' }}"
+                                       style="max-height: 170px;"></video>
+                                @if(!$product->video_url)
+                                    <small class="text-muted">Optional auto-playing MP4 / WEBM video</small>
+                                @endif
                             </div>
-                        @endif
 
-                        <label class="form-label small fw-semibold">Upload MP4 / WEBM Video (Max 15MB)</label>
-                        <input type="file" name="video_file" accept=".mp4,.webm,.mov" class="form-control mb-2">
+                            @if($product->video_url)
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" name="remove_video" value="1" id="removeVideo">
+                                    <label class="form-check-label small text-danger" for="removeVideo">Remove current video</label>
+                                </div>
+                            @endif
 
-                        <label class="form-label small fw-semibold">Or Video URL</label>
-                        <input type="url" name="video_url" value="{{ old('video_url', filter_var($product->video_path, FILTER_VALIDATE_URL) ? $product->video_path : '') }}" class="form-control" placeholder="https://example.com/video.mp4">
+                            <label class="form-label small fw-semibold">Choose MP4 / WEBM Video (Max 15MB)</label>
+                            <input type="file" name="video_file" accept=".mp4,.webm,.mov" class="form-control mb-2" data-video-preview-target="productVideoPreview">
+                            <span class="badge bg-success-subtle text-success d-none mb-2 ad-file-status"></span>
+
+                            <label class="form-label small fw-semibold mt-2">Or Video URL</label>
+                            <input type="url" name="video_url" value="{{ old('video_url', filter_var($product->video_path, FILTER_VALIDATE_URL) ? $product->video_path : '') }}" class="form-control" placeholder="https://example.com/video.mp4">
+                        </div>
                     </div>
                 </div>
 
@@ -261,25 +277,28 @@
                         <h5 class="mb-0 font-cinzel fw-bold"><i class="fa-solid fa-images text-warning me-2"></i>Additional Photos</h5>
                     </div>
                     <div class="p-3">
-                        @if($product->exists && $product->images->isNotEmpty())
-                            <div class="d-flex flex-wrap gap-2 mb-3">
-                                @foreach($product->images as $img)
-                                    <div class="position-relative border rounded p-1 bg-light">
-                                        <img src="{{ $img->image_url }}" alt="Gallery" class="ad-thumb">
-                                        <button type="submit" form="delete-img-{{ $img->id }}" class="btn btn-danger btn-sm position-absolute top-0 end-0 rounded-circle p-0" style="width: 22px; height: 22px;" title="Remove image" onclick="return confirm('Remove this additional image?');">
-                                            <i class="fa-solid fa-xmark" style="font-size: 0.7rem;"></i>
-                                        </button>
-                                    </div>
-                                @endforeach
-                            </div>
-                        @endif
+                        <div class="ad-upload-zone">
+                            @if($product->exists && $product->images->isNotEmpty())
+                                <div class="d-flex flex-wrap gap-2 mb-3">
+                                    @foreach($product->images as $img)
+                                        <div class="position-relative border rounded p-1 bg-light">
+                                            <img src="{{ $img->image_url }}" alt="Gallery" class="ad-thumb">
+                                            <button type="submit" form="delete-img-{{ $img->id }}" class="btn btn-danger btn-sm position-absolute top-0 end-0 rounded-circle p-0" style="width: 22px; height: 22px;" title="Remove image" onclick="return confirm('Remove this additional image?');">
+                                                <i class="fa-solid fa-xmark" style="font-size: 0.7rem;"></i>
+                                            </button>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @endif
 
-                        <label class="form-label small fw-semibold">Upload Multiple Photos</label>
-                        <input id="additionalImagesInput" type="file" name="additional_images[]" multiple accept=".jpg,.jpeg,.png,.webp" class="form-control mb-2">
-                        <div id="additionalImagesPreview" class="d-flex flex-wrap gap-2 mb-3"></div>
+                            <label class="form-label small fw-semibold">Choose Multiple Gallery Photos</label>
+                            <input id="additionalImagesInput" type="file" name="additional_images[]" multiple accept=".jpg,.jpeg,.png,.webp" class="form-control mb-2">
+                            <span class="badge bg-success-subtle text-success d-none mb-2 ad-file-status"></span>
+                            <div id="additionalImagesPreview" class="d-flex flex-wrap gap-2 mb-3"></div>
 
-                        <label class="form-label small fw-semibold">Or Additional Image URLs (one per line)</label>
-                        <textarea name="additional_image_urls" rows="2" class="form-control" placeholder="https://...">{{ old('additional_image_urls') }}</textarea>
+                            <label class="form-label small fw-semibold">Or Additional Image URLs (one per line)</label>
+                            <textarea name="additional_image_urls" rows="2" class="form-control" placeholder="https://...">{{ old('additional_image_urls') }}</textarea>
+                        </div>
                     </div>
                 </div>
 

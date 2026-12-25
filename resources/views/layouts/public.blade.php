@@ -37,8 +37,10 @@
 
     @php
         $rawPhone = preg_replace('/\D+/', '', (string) ($company->phone ?: '6294369976'));
-        $waNumber = strlen($rawPhone) === 10 ? '91' . $rawPhone : $rawPhone;
+        $rawWa = preg_replace('/\D+/', '', (string) ($company->whatsapp_number ?: $company->phone ?: '6294369976'));
+        $waNumber = strlen($rawWa) === 10 ? '91' . $rawWa : $rawWa;
         $displayPhone = $company->phone ?: '62943 69976';
+        $displayWa = $company->whatsapp_number ?: $displayPhone;
     @endphp
 
     <!-- STICKY PREMIUM HEADER: LARGE LEFT LOGO + BORDERLESS RIGHT WHATSAPP & CONTACT -->
@@ -62,7 +64,7 @@
                         </span>
                         <span class="sa-contact-text">
                             <small class="sa-contact-label">WhatsApp</small>
-                            <span class="sa-contact-number">{{ $displayPhone }}</span>
+                            <span class="sa-contact-number">{{ $displayWa }}</span>
                         </span>
                     </a>
 

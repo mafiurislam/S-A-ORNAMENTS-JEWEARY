@@ -60,18 +60,21 @@
                         <h5 class="mb-0 font-cinzel fw-bold">Desktop & URL Image</h5>
                     </div>
                     <div class="p-3">
-                        <div class="ad-preview-box mb-3">
-                            <img id="desktopBannerPreview" src="{{ $banner->desktop_image_url ?? '' }}" alt="Desktop preview" class="{{ $banner->desktop_image_url ? '' : 'd-none' }}">
-                            @if(!$banner->desktop_image_url)
-                                <small class="text-muted">Recommended 16:9 widescreen (e.g. 1920x900)</small>
-                            @endif
+                        <div class="ad-upload-zone">
+                            <div class="ad-preview-box mb-3">
+                                <img id="desktopBannerPreview" src="{{ $banner->desktop_image_url ?? '' }}" alt="Desktop preview" class="{{ $banner->desktop_image_url ? '' : 'd-none' }}">
+                                @if(!$banner->desktop_image_url)
+                                    <small class="text-muted">Recommended 16:9 widescreen (e.g. 1920x900)</small>
+                                @endif
+                            </div>
+
+                            <label class="form-label small fw-semibold">Choose Desktop Banner Photo</label>
+                            <input type="file" name="desktop_image_file" accept=".jpg,.jpeg,.png,.webp" class="form-control mb-2" data-preview-target="desktopBannerPreview">
+                            <span class="badge bg-success-subtle text-success d-none mb-2 ad-file-status"></span>
+
+                            <label class="form-label small fw-semibold mt-2">Or External Image URL</label>
+                            <input type="url" name="image_url" value="{{ old('image_url', $banner->image_url) }}" class="form-control" placeholder="https://..." data-url-preview-target="desktopBannerPreview">
                         </div>
-
-                        <label class="form-label small fw-semibold">Upload Desktop Image</label>
-                        <input type="file" name="desktop_image_file" accept=".jpg,.jpeg,.png,.webp" class="form-control mb-3" data-preview-target="desktopBannerPreview">
-
-                        <label class="form-label small fw-semibold">Or External Image URL</label>
-                        <input type="url" name="image_url" value="{{ old('image_url', $banner->image_url) }}" class="form-control" placeholder="https://..." data-url-preview-target="desktopBannerPreview">
                     </div>
                 </div>
 
@@ -80,13 +83,16 @@
                         <h5 class="mb-0 font-cinzel fw-bold">Mobile Banner Image (Optional)</h5>
                     </div>
                     <div class="p-3">
-                        <div class="ad-preview-box mb-3" style="min-height: 110px;">
-                            <img id="mobileBannerPreview" src="{{ $banner->mobile_image ? \App\Support\MediaHelper::url($banner->mobile_image) : '' }}" alt="Mobile preview" class="{{ $banner->mobile_image ? '' : 'd-none' }}">
-                            @if(!$banner->mobile_image)
-                                <small class="text-muted">Uses Desktop Image automatically if left blank</small>
-                            @endif
+                        <div class="ad-upload-zone">
+                            <div class="ad-preview-box mb-3" style="min-height: 110px;">
+                                <img id="mobileBannerPreview" src="{{ $banner->mobile_image ? \App\Support\MediaHelper::url($banner->mobile_image) : '' }}" alt="Mobile preview" class="{{ $banner->mobile_image ? '' : 'd-none' }}">
+                                @if(!$banner->mobile_image)
+                                    <small class="text-muted">Uses Desktop Image automatically if left blank</small>
+                                @endif
+                            </div>
+                            <input type="file" name="mobile_image_file" accept=".jpg,.jpeg,.png,.webp" class="form-control mb-2" data-preview-target="mobileBannerPreview">
+                            <span class="badge bg-success-subtle text-success d-none ad-file-status"></span>
                         </div>
-                        <input type="file" name="mobile_image_file" accept=".jpg,.jpeg,.png,.webp" class="form-control" data-preview-target="mobileBannerPreview">
                     </div>
                 </div>
 

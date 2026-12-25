@@ -33,8 +33,11 @@
                                 <input type="number" name="sort_order" value="{{ $item->sort_order }}" class="form-control form-control-sm">
                             </div>
                             <div class="col-12">
-                                <label class="form-label small fw-semibold mb-1">Replace Image</label>
-                                <input type="file" name="image_file" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm">
+                                <div class="ad-upload-zone p-2">
+                                    <label class="form-label small fw-semibold mb-1">Choose New Image</label>
+                                    <input type="file" name="image_file" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm">
+                                    <span class="badge bg-success-subtle text-success d-none mt-1 ad-file-status"></span>
+                                </div>
                             </div>
                             <div class="col-12 d-flex justify-content-between align-items-center pt-2">
                                 <div class="form-check form-switch mb-0">
@@ -76,8 +79,11 @@
                                 <input type="text" name="link_url" value="{{ $item->link_url }}" class="form-control form-control-sm">
                             </div>
                             <div class="col-12">
-                                <label class="form-label small fw-semibold mb-1">Replace Banner Image</label>
-                                <input type="file" name="image_file" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm">
+                                <div class="ad-upload-zone p-2">
+                                    <label class="form-label small fw-semibold mb-1">Choose New Banner Image</label>
+                                    <input type="file" name="image_file" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm">
+                                    <span class="badge bg-success-subtle text-success d-none mt-1 ad-file-status"></span>
+                                </div>
                             </div>
                             <div class="col-12 d-flex justify-content-between align-items-center pt-2">
                                 <div class="form-check form-switch mb-0">

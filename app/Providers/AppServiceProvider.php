@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\CompanySetting;
+use App\Support\AutoSetup;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
@@ -14,7 +15,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->scoped('company.settings', function () {
             try {
-                if (\App\Support\AutoSetup::ensureDatabaseReady() || Schema::hasTable('company_settings')) {
+                if (AutoSetup::ensureDatabaseReady() || Schema::hasTable('company_settings')) {
                     return CompanySetting::current();
                 }
             } catch (\Throwable $e) {
@@ -25,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
                 'company_name' => 'S A ORNAMENTS',
                 'tagline' => 'Signature Gold, Polki & Fine Diamond Showroom',
                 'phone' => '62943 69976',
+                'whatsapp_number' => '62943 69976',
                 'email' => 'Bhaiazim10@gmail.com',
                 'address' => 'Place Road, Mama Sahab Temple, Rajkot, Gujarat, India.',
                 'logo_path' => 'company/sa-ornaments-logo.png',
@@ -44,6 +46,10 @@ class AppServiceProvider extends ServiceProvider
     {
         Schema::defaultStringLength(191);
         Paginator::useBootstrapFive();
+
+        if (!$this->app->runningInConsole()) {
+            AutoSetup::configureRuntimeDatabase();
+        }
 
         View::composer('*', function ($view) {
             $view->with('company', app('company.settings'));

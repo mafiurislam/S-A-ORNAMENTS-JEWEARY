@@ -29,11 +29,20 @@ class ProductController extends Controller
         $search = trim((string) $request->query('search', ''));
         $categoryId = $request->query('category_id');
         $status = $request->query('status');
+        $section = trim((string) $request->query('section', ''));
 
         $query = Product::with('category');
 
         if ($onlyNewArrivals) {
             $query->where('is_new_arrival', true);
+        }
+
+        if ($section === 'video') {
+            $query->whereNotNull('video_path')->where('video_path', '!=', '');
+        } elseif ($section === 'bestsellers') {
+            $query->where('is_bestseller', true);
+        } elseif ($section === 'our_products') {
+            $query->where('is_our_product', true);
         }
 
         if ($search !== '') {
@@ -64,6 +73,7 @@ class ProductController extends Controller
             'search',
             'categoryId',
             'status',
+            'section',
             'onlyNewArrivals'
         ));
     }

@@ -11,6 +11,7 @@ class CompanySetting extends Model
         'company_name',
         'tagline',
         'phone',
+        'whatsapp_number',
         'email',
         'address',
         'logo_path',

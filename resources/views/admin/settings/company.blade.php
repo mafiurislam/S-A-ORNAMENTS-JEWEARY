@@ -85,10 +85,14 @@
                             <input type="text" name="tagline" value="{{ old('tagline', $settings->tagline) }}" class="form-control">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">Phone Number</label>
-                            <input type="text" name="phone" value="{{ old('phone', $settings->phone) }}" class="form-control">
+                            <label class="form-label fw-semibold">Contact Phone Number (Header & Footer)</label>
+                            <input type="text" name="phone" value="{{ old('phone', $settings->phone) }}" class="form-control" placeholder="e.g. 62943 69976">
                         </div>
                         <div class="col-md-6">
+                            <label class="form-label fw-semibold">WhatsApp Number (Header)</label>
+                            <input type="text" name="whatsapp_number" value="{{ old('whatsapp_number', $settings->whatsapp_number ?: $settings->phone) }}" class="form-control" placeholder="e.g. 62943 69976">
+                        </div>
+                        <div class="col-md-12">
                             <label class="form-label fw-semibold">Email Address</label>
                             <input type="email" name="email" value="{{ old('email', $settings->email) }}" class="form-control">
                         </div>
@@ -115,25 +119,28 @@
             <div class="col-lg-5">
                 <div class="ad-card mb-4">
                     <div class="ad-card-header">
-                        <h5 class="mb-0 font-cinzel fw-bold">Company Logo</h5>
+                        <h5 class="mb-0 font-cinzel fw-bold">Header & Footer Logo (PNG / JPG)</h5>
                     </div>
                     <div class="p-3">
-                        <div class="ad-preview-box mb-3">
-                            <img id="logoPreview" src="{{ $settings->logo_url ?? '' }}" alt="Company Logo" class="{{ $settings->logo_url ? '' : 'd-none' }}">
-                            @if(!$settings->logo_url)
-                                <small class="text-muted">Using signature monogram for {{ $settings->company_name }}</small>
+                        <div class="ad-upload-zone">
+                            <div class="ad-preview-box mb-3">
+                                <img id="logoPreview" src="{{ $settings->logo_url ?? '' }}" alt="Company Logo" class="{{ $settings->logo_url ? '' : 'd-none' }}">
+                                @if(!$settings->logo_url)
+                                    <small class="text-muted">Using signature monogram for {{ $settings->company_name }}</small>
+                                @endif
+                            </div>
+
+                            <label class="form-label small fw-semibold">Choose Logo File (Transparent PNG Recommended)</label>
+                            <input type="file" name="logo_file" accept=".jpg,.jpeg,.png,.webp" class="form-control mb-2" data-preview-target="logoPreview">
+                            <span class="badge bg-success-subtle text-success d-none ad-file-status"></span>
+
+                            @if($settings->logo_path)
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="checkbox" name="remove_logo" value="1" id="removeLogo">
+                                    <label class="form-check-label small text-danger" for="removeLogo">Remove uploaded logo & use text monogram</label>
+                                </div>
                             @endif
                         </div>
-
-                        <label class="form-label small fw-semibold">Upload / Replace Logo (JPG, PNG, WEBP)</label>
-                        <input type="file" name="logo_file" accept=".jpg,.jpeg,.png,.webp" class="form-control mb-2" data-preview-target="logoPreview">
-
-                        @if($settings->logo_path)
-                            <div class="form-check mt-2">
-                                <input class="form-check-input" type="checkbox" name="remove_logo" value="1" id="removeLogo">
-                                <label class="form-check-label small text-danger" for="removeLogo">Remove uploaded logo & use text monogram</label>
-                            </div>
-                        @endif
                     </div>
                 </div>
 
@@ -142,10 +149,13 @@
                         <h5 class="mb-0 font-cinzel fw-bold">Website Favicon</h5>
                     </div>
                     <div class="p-3">
-                        <div class="ad-preview-box mb-3" style="min-height: 90px;">
-                            <img id="faviconPreview" src="{{ $settings->favicon_url ?? '' }}" alt="Favicon" style="max-height: 64px;" class="{{ $settings->favicon_url ? '' : 'd-none' }}">
+                        <div class="ad-upload-zone">
+                            <div class="ad-preview-box mb-3" style="min-height: 90px;">
+                                <img id="faviconPreview" src="{{ $settings->favicon_url ?? '' }}" alt="Favicon" style="max-height: 64px;" class="{{ $settings->favicon_url ? '' : 'd-none' }}">
+                            </div>
+                            <input type="file" name="favicon_file" accept=".jpg,.jpeg,.png,.webp,.ico" class="form-control mb-2" data-preview-target="faviconPreview">
+                            <span class="badge bg-success-subtle text-success d-none ad-file-status"></span>
                         </div>
-                        <input type="file" name="favicon_file" accept=".jpg,.jpeg,.png,.webp,.ico" class="form-control" data-preview-target="faviconPreview">
                     </div>
                 </div>
 
