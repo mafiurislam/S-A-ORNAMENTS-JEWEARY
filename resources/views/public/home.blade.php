@@ -3,10 +3,10 @@
 @section('title', $company->company_name . ' — Fine Jewellery Showroom Catalogue')
 
 @section('content')
-    <!-- 1. HERO BANNER SLIDER (ROUNDED WIDE SLIDING BANNERS, PURE IMAGES) -->
+    <!-- 1. HERO BANNER SLIDER (SMOOTH LUXURY FADE, AUTOPLAY + MANUAL ARROWS) -->
     @if($banners->isNotEmpty())
         <section class="kisna-hero-wrap">
-            <div id="saHeroCarousel" class="carousel slide kisna-hero-carousel" data-bs-ride="carousel" data-bs-interval="4800" data-bs-pause="false">
+            <div id="saHeroCarousel" class="carousel slide carousel-fade kisna-hero-carousel" data-bs-ride="carousel" data-bs-interval="6500" data-bs-pause="false" data-bs-wrap="true">
                 <div class="carousel-inner">
                     @foreach($banners as $idx => $banner)
                         <div class="carousel-item {{ $idx === 0 ? 'active' : '' }}">

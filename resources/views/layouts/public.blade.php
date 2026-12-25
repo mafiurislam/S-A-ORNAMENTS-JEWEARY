@@ -54,8 +54,8 @@
                     @endif
                 </a>
 
-                <!-- Right: Borderless Larger WhatsApp & Contact Numbers -->
-                <div class="sa-header-contacts">
+                <!-- Right: Desktop Only Borderless WhatsApp & Contact Numbers -->
+                <div class="sa-header-contacts d-none d-lg-flex">
                     <a href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener noreferrer" class="sa-contact-item is-whatsapp" title="Chat on WhatsApp">
                         <span class="sa-contact-icon">
                             <i class="fa-brands fa-whatsapp"></i>

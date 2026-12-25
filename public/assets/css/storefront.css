@@ -157,28 +157,16 @@ body.sa-body {
     color: var(--sa-primary);
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 991.98px) {
     .sa-header-inner {
-        flex-direction: column;
-        align-items: center;
-        gap: 0.55rem;
+        justify-content: center;
     }
     .sa-brand-logo-img {
-        height: 62px;
-        max-width: 220px;
+        height: 66px;
+        max-width: 230px;
     }
     .sa-header-contacts {
-        width: 100%;
-        justify-content: center;
-        gap: 1.25rem;
-    }
-    .sa-contact-icon {
-        width: 34px;
-        height: 34px;
-        font-size: 1rem;
-    }
-    .sa-contact-number {
-        font-size: 0.92rem;
+        display: none !important;
     }
 }
 
@@ -220,7 +208,25 @@ body.sa-body {
     aspect-ratio: 2.84 / 1;
     min-height: 185px;
     max-height: 540px;
-    transition: opacity 0.9s ease-in-out !important;
+    transition: opacity 1.4s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+.kisna-hero-carousel.carousel-fade .carousel-item {
+    opacity: 0;
+    transition-property: opacity !important;
+    transition-duration: 1.4s !important;
+    transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+.kisna-hero-carousel.carousel-fade .carousel-item.active,
+.kisna-hero-carousel.carousel-fade .carousel-item-next.carousel-item-start,
+.kisna-hero-carousel.carousel-fade .carousel-item-prev.carousel-item-end {
+    opacity: 1;
+}
+
+.kisna-hero-carousel.carousel-fade .active.carousel-item-start,
+.kisna-hero-carousel.carousel-fade .active.carousel-item-end {
+    opacity: 0;
 }
 
 .kisna-hero-img {
@@ -229,6 +235,12 @@ body.sa-body {
     object-fit: cover;
     object-position: center;
     display: block;
+    transform: scale(1.03);
+    transition: transform 6.5s ease-out;
+}
+
+.kisna-hero-carousel .carousel-item.active .kisna-hero-img {
+    transform: scale(1);
 }
 
 .kisna-hero-carousel .carousel-control-prev,
