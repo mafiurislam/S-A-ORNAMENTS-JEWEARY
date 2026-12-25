@@ -46,6 +46,11 @@
                     <span>Dashboard</span>
                 </a>
 
+                <a href="{{ route('home') }}" class="ad-nav-link">
+                    <span class="ad-nav-icon ad-icon-emerald"><i class="fa-solid fa-globe"></i></span>
+                    <span>Visit Website</span>
+                </a>
+
                 <div class="ad-nav-group-label">Website Sections</div>
 
                 <a href="{{ route('admin.settings.company') }}" class="ad-nav-link {{ request()->routeIs('admin.settings.company') ? 'active' : '' }}">
