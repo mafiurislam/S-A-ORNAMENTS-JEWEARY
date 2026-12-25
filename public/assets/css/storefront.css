@@ -43,25 +43,31 @@ body.sa-body {
    PREMIUM HEADER: LARGE PNG LOGO + BORDERLESS WHATSAPP & CONTACT
    ========================================================================== */
 .sa-header-logo-only {
+    position: relative;
+    z-index: 1030;
     background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--sa-surface) 38%, #ffffff) 100%);
     border-bottom: 2px solid color-mix(in srgb, var(--sa-gold) 45%, transparent);
     box-shadow: 0 4px 20px rgba(34, 19, 97, 0.06);
     padding: 0.6rem 0;
-    transform: translateY(0);
-    opacity: 1;
     will-change: transform, opacity;
-    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, box-shadow 0.35s ease, padding 0.3s ease;
 }
 
-.sa-header-logo-only.is-scrolled {
-    box-shadow: 0 10px 30px rgba(34, 19, 97, 0.12);
-    padding: 0.45rem 0;
-}
-
-.sa-header-logo-only.is-hidden {
-    transform: translateY(-105%);
+.sa-header-logo-only.is-fixed-ready {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    transform: translateY(-100%);
     opacity: 0;
     pointer-events: none;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease, box-shadow 0.35s ease;
+}
+
+.sa-header-logo-only.is-fixed-ready.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+    box-shadow: 0 10px 30px rgba(34, 19, 97, 0.14);
 }
 
 .sa-header-inner {

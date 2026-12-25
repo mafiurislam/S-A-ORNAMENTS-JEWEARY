@@ -4,22 +4,42 @@
 
 document.addEventListener('DOMContentLoaded', function () {
     const navbar = document.getElementById('saMainNavbar');
+    const spacer = document.getElementById('saHeaderSpacer');
     if (navbar) {
         let lastScrollY = Math.max(0, window.scrollY || 0);
         let ticking = false;
-        const hideThreshold = 90;
-        const deltaThreshold = 6;
+        let headerHeight = navbar.offsetHeight || 96;
 
         const updateHeader = () => {
             const currentY = Math.max(0, window.scrollY || 0);
-            navbar.classList.toggle('is-scrolled', currentY > 20);
+            const scrollingDown = currentY > lastScrollY + 2;
+            const scrollingUp = currentY < lastScrollY - 2;
 
-            if (currentY <= hideThreshold) {
-                navbar.classList.remove('is-hidden');
-            } else if (currentY > lastScrollY + deltaThreshold) {
-                navbar.classList.add('is-hidden');
-            } else if (currentY < lastScrollY - deltaThreshold) {
-                navbar.classList.remove('is-hidden');
+            if (currentY <= 4) {
+                // Back at very top: return seamlessly to natural flow above hero banner
+                navbar.classList.remove('is-fixed-ready', 'is-visible');
+                if (spacer) spacer.style.height = '0px';
+                headerHeight = navbar.offsetHeight || headerHeight;
+            } else if (currentY > headerHeight + 10) {
+                // Past the header height: switch to fixed-ready mode with zero layout shift
+                if (!navbar.classList.contains('is-fixed-ready')) {
+                    headerHeight = navbar.offsetHeight || headerHeight;
+                    if (spacer) spacer.style.height = headerHeight + 'px';
+                    navbar.classList.add('is-fixed-ready');
+                }
+
+                if (scrollingUp) {
+                    // Reveal smoothly on scroll up
+                    navbar.classList.add('is-visible');
+                } else if (scrollingDown) {
+                    // Hide smoothly upward on scroll down
+                    navbar.classList.remove('is-visible');
+                }
+            } else if (!navbar.classList.contains('is-fixed-ready')) {
+                // Within initial header height from top: scroll naturally with banner
+                if (spacer) spacer.style.height = '0px';
+            } else if (scrollingDown) {
+                navbar.classList.remove('is-visible');
             }
 
             lastScrollY = currentY;
@@ -30,6 +50,12 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!ticking) {
                 window.requestAnimationFrame(updateHeader);
                 ticking = true;
+            }
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+            if (!navbar.classList.contains('is-fixed-ready')) {
+                headerHeight = navbar.offsetHeight || headerHeight;
             }
         }, { passive: true });
 

@@ -43,8 +43,8 @@
         $displayWa = $company->whatsapp_number ?: $displayPhone;
     @endphp
 
-    <!-- STICKY PREMIUM HEADER: LARGE LEFT LOGO + BORDERLESS RIGHT WHATSAPP & CONTACT -->
-    <header id="saMainNavbar" class="sticky-top sa-header-logo-only">
+    <!-- SMART HEADER: SCROLLS UP WITH BANNER ON SCROLL-DOWN, SMOOTHLY REVEALS ON SCROLL-UP -->
+    <header id="saMainNavbar" class="sa-header-logo-only">
         <div class="container-fluid px-3 px-lg-5">
             <div class="sa-header-inner">
                 <!-- Left: Larger Transparent PNG Logo -->
@@ -81,6 +81,7 @@
             </div>
         </div>
     </header>
+    <div id="saHeaderSpacer" style="height: 0px;"></div>
 
     <main class="flex-grow-1">
         @yield('content')
