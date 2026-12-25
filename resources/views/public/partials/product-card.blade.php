@@ -32,6 +32,5 @@
 
     <div class="kisna-card-body">
         <div class="kisna-card-title">{{ $product->name }}</div>
-        <div class="kisna-card-code">{{ $product->product_code }}</div>
     </div>
 </a>
