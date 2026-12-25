@@ -9,6 +9,7 @@ use App\Models\ProductImage;
 use App\Support\MediaHelper;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -156,6 +157,9 @@ class ProductController extends Controller
 
         $data = $this->extractProductAttributes($request, $validated);
         $data['slug'] = Product::uniqueSlug($data['name']);
+        if (empty($data['product_code'])) {
+            $data['product_code'] = $this->generateUniqueProductCode();
+        }
 
         if ($request->hasFile('main_image_file')) {
             $data['main_image'] = MediaHelper::storeImage($request->file('main_image_file'), 'products');
@@ -202,6 +206,9 @@ class ProductController extends Controller
 
         $data = $this->extractProductAttributes($request, $validated);
         $data['slug'] = Product::uniqueSlug($data['name'], $product->id);
+        if (empty($data['product_code'])) {
+            $data['product_code'] = $product->product_code ?: $this->generateUniqueProductCode();
+        }
 
         if ($request->hasFile('main_image_file')) {
             MediaHelper::deleteIfLocal($product->main_image);
@@ -276,7 +283,7 @@ class ProductController extends Controller
             'category_id' => ['required', 'exists:categories,id'],
             'name' => ['required', 'string', 'max:180'],
             'product_code' => [
-                'required',
+                'nullable',
                 'string',
                 'max:80',
                 Rule::unique('products', 'product_code')->ignore($productId),
@@ -335,7 +342,7 @@ class ProductController extends Controller
         return [
             'category_id' => $validated['category_id'],
             'name' => $validated['name'],
-            'product_code' => strtoupper(trim($validated['product_code'])),
+            'product_code' => !empty($validated['product_code']) ? strtoupper(trim($validated['product_code'])) : null,
             'collection_name' => $validated['collection_name'] ?? null,
             'design_type' => $validated['design_type'] ?? null,
             'badge_text' => $validated['badge_text'] ?? null,
@@ -395,5 +402,14 @@ class ProductController extends Controller
                 }
             }
         }
+    }
+
+    private function generateUniqueProductCode(): string
+    {
+        do {
+            $code = 'SAO-' . strtoupper(Str::random(6));
+        } while (Product::where('product_code', $code)->exists());
+
+        return $code;
     }
 }
