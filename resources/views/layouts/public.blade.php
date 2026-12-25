@@ -119,6 +119,10 @@
                     {{ $company->copyright_text ?: '© ' . date('Y') . ' ' . $company->company_name }}
                 </div>
             </div>
+
+            <div class="text-center small pt-3 mt-3" style="border-top: 1px solid rgba(255, 255, 255, 0.14); opacity: 0.85;">
+                Development by <a href="https://webgrid.store" target="_blank" rel="noopener noreferrer" class="sa-footer-link fw-semibold" style="color: var(--sa-gold);">webgrid.store</a>
+            </div>
         </div>
     </footer>
 
