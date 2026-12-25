@@ -2,16 +2,139 @@
 
 @section('title', $product->exists ? 'Edit Product' : 'Add New Product')
 @section('page_title', $product->exists ? 'Edit Jewellery Product' : 'Add New Jewellery Product')
-@section('page_subtitle', 'Configure images, MP4 product video, specifications, and custom detail labels')
+@section('page_subtitle', 'Upload Product Photo or MP4 Video at top, then complete details & specifications')
 
 @section('content')
-    <form method="POST"
+    <form id="productCrudForm"
+          method="POST"
           action="{{ $product->exists ? route('admin.products.update', $product) : route('admin.products.store') }}"
           enctype="multipart/form-data">
         @csrf
         @if($product->exists)
             @method('PUT')
         @endif
+
+        <!-- TOP ROW: Compact Side-by-Side Media Boxes (Photo OR Video Required + Optional Additional Photos) -->
+        <div id="productMediaRowWrap" class="mb-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2 px-3 py-2 rounded-3"
+                 style="background: linear-gradient(90deg, rgba(123,30,88,0.10), rgba(71,26,107,0.08)); border: 1px solid rgba(123,30,88,0.2);">
+                <div class="small fw-semibold" style="color: #471A6B;">
+                    <i class="fa-solid fa-photo-film me-2 text-danger"></i>
+                    Upload at least <strong>ONE</strong>: either <strong>Product Photo</strong> or <strong>Product Video (MP4)</strong> (you can upload both). <strong>Additional Photos</strong> are optional.
+                </div>
+                <span class="badge rounded-pill" style="background: linear-gradient(135deg, #7B1E58, #C92A76); color: #fff;">Photo or Video Required</span>
+            </div>
+
+            <div id="clientMediaAlert" class="alert alert-danger py-2 small d-none mb-3">
+                <i class="fa-solid fa-circle-exclamation me-1"></i>
+                Please upload or enter a URL for at least one: <strong>Product Photo</strong> or <strong>Product Video (MP4)</strong>.
+            </div>
+
+            <div class="row g-3 align-items-stretch">
+                <!-- Box 1: Product Photo -->
+                <div class="col-lg-4 col-md-6">
+                    <div id="mediaBoxPhoto" class="ad-card h-100" style="border-top: 4px solid #7B1E58;">
+                        <div class="ad-card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0 fw-bold" style="color: #471A6B;"><i class="fa-solid fa-camera me-2" style="color: #C92A76;"></i>Product Photo</h6>
+                            <span class="badge rounded-pill bg-warning-subtle text-dark" style="font-size: 0.68rem;">Photo / Video *</span>
+                        </div>
+                        <div class="p-3">
+                            <div class="ad-upload-zone p-2">
+                                <div class="ad-preview-box mb-2" style="min-height: 92px; max-height: 110px;">
+                                    <img id="mainImagePreview"
+                                         src="{{ $product->main_image_url ?? '' }}"
+                                         alt="Main Preview"
+                                         style="max-height: 96px; object-fit: contain;"
+                                         class="{{ $product->main_image_url ? '' : 'd-none' }}">
+                                    @if(!$product->main_image_url)
+                                        <small class="text-muted text-center" style="font-size: 0.74rem;">JPG, JPEG, PNG, WEBP (Max 5MB)</small>
+                                    @endif
+                                </div>
+
+                                <label class="form-label small fw-semibold mb-1">Choose Photo</label>
+                                <input id="mainImageFileInput" type="file" name="main_image_file" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm mb-2" data-preview-target="mainImagePreview">
+                                <span class="badge bg-success-subtle text-success d-none mb-2 ad-file-status"></span>
+
+                                <label class="form-label small fw-semibold mb-1">Or Image URL</label>
+                                <input id="mainImageUrlInput" type="url" name="main_image_url" value="{{ old('main_image_url', filter_var($product->main_image, FILTER_VALIDATE_URL) ? $product->main_image : '') }}" class="form-control form-control-sm" placeholder="https://example.com/photo.jpg" data-url-preview-target="mainImagePreview">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Box 2: Product Video (MP4) -->
+                <div class="col-lg-4 col-md-6">
+                    <div id="mediaBoxVideo" class="ad-card h-100" style="border-top: 4px solid #D97706;">
+                        <div class="ad-card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0 fw-bold" style="color: #471A6B;"><i class="fa-solid fa-film me-2 text-danger"></i>Product Video (MP4)</h6>
+                            <span class="badge rounded-pill bg-warning-subtle text-dark" style="font-size: 0.68rem;">Photo / Video *</span>
+                        </div>
+                        <div class="p-3">
+                            <div class="ad-upload-zone p-2">
+                                <div class="ad-preview-box mb-2" style="min-height: 92px; max-height: 110px;">
+                                    <video id="productVideoPreview"
+                                           src="{{ $product->video_url ?? '' }}"
+                                           controls muted playsinline
+                                           class="w-100 rounded {{ $product->video_url ? '' : 'd-none' }}"
+                                           style="max-height: 96px;"></video>
+                                    @if(!$product->video_url)
+                                        <small class="text-muted text-center" style="font-size: 0.74rem;">MP4 / WEBM / MOV (Max 15MB)</small>
+                                    @endif
+                                </div>
+
+                                @if($product->video_url)
+                                    <div class="form-check mb-1">
+                                        <input class="form-check-input" type="checkbox" name="remove_video" value="1" id="removeVideo">
+                                        <label class="form-check-label small text-danger" for="removeVideo">Remove current video</label>
+                                    </div>
+                                @endif
+
+                                <label class="form-label small fw-semibold mb-1">Choose Video (MP4)</label>
+                                <input id="videoFileInput" type="file" name="video_file" accept=".mp4,.webm,.mov" class="form-control form-control-sm mb-2" data-video-preview-target="productVideoPreview">
+                                <span class="badge bg-success-subtle text-success d-none mb-2 ad-file-status"></span>
+
+                                <label class="form-label small fw-semibold mb-1">Or Video URL</label>
+                                <input id="videoUrlInput" type="url" name="video_url" value="{{ old('video_url', filter_var($product->video_path, FILTER_VALIDATE_URL) ? $product->video_path : '') }}" class="form-control form-control-sm" placeholder="https://example.com/video.mp4">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Box 3: Additional Photos (Optional) -->
+                <div class="col-lg-4 col-md-12">
+                    <div class="ad-card h-100" style="border-top: 4px solid #0D9488;">
+                        <div class="ad-card-header py-2 px-3 d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0 fw-bold" style="color: #471A6B;"><i class="fa-solid fa-images me-2 text-success"></i>Additional Photos</h6>
+                            <span class="badge rounded-pill bg-success-subtle text-success" style="font-size: 0.68rem;">Optional</span>
+                        </div>
+                        <div class="p-3">
+                            <div class="ad-upload-zone p-2">
+                                @if($product->exists && $product->images->isNotEmpty())
+                                    <div class="d-flex flex-wrap gap-1 mb-2">
+                                        @foreach($product->images as $img)
+                                            <div class="position-relative border rounded p-1 bg-light">
+                                                <img src="{{ $img->image_url }}" alt="Gallery" style="width: 44px; height: 44px; object-fit: cover; border-radius: 6px;">
+                                                <button type="submit" form="delete-img-{{ $img->id }}" class="btn btn-danger btn-sm position-absolute top-0 end-0 rounded-circle p-0" style="width: 18px; height: 18px;" title="Remove image" onclick="return confirm('Remove this additional image?');">
+                                                    <i class="fa-solid fa-xmark" style="font-size: 0.6rem;"></i>
+                                                </button>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @endif
+
+                                <label class="form-label small fw-semibold mb-1">Choose Gallery Photos (Multiple)</label>
+                                <input id="additionalImagesInput" type="file" name="additional_images[]" multiple accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm mb-2">
+                                <span class="badge bg-success-subtle text-success d-none mb-2 ad-file-status"></span>
+                                <div id="additionalImagesPreview" class="d-flex flex-wrap gap-1 mb-2"></div>
+
+                                <label class="form-label small fw-semibold mb-1">Or Additional Image URLs</label>
+                                <textarea name="additional_image_urls" rows="2" class="form-control form-control-sm" placeholder="One URL per line (optional)">{{ old('additional_image_urls') }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <div class="row g-4">
             <div class="col-lg-8">
@@ -208,103 +331,8 @@
                 </div>
             </div>
 
-            <!-- Right Column: Images, MP4 Video & Placement -->
+            <!-- Right Sidebar: Homepage Placement & Save -->
             <div class="col-lg-4">
-                <div class="ad-card mb-4">
-                    <div class="ad-card-header">
-                        <h5 class="mb-0 font-cinzel fw-bold"><i class="fa-solid fa-camera text-warning me-2"></i>Product Photo (Optional)</h5>
-                        <small class="text-muted">Upload a photo, an MP4 video below, or both</small>
-                    </div>
-                    <div class="p-3">
-                        <div class="ad-upload-zone">
-                            <div class="ad-preview-box mb-3">
-                                <img id="mainImagePreview"
-                                     src="{{ $product->main_image_url ?? '' }}"
-                                     alt="Main Preview"
-                                     class="{{ $product->main_image_url ? '' : 'd-none' }}">
-                                @if(!$product->main_image_url)
-                                    <small class="text-muted">Upload JPG, JPEG, PNG or WEBP (Max 5MB)</small>
-                                @endif
-                            </div>
-
-                            <label class="form-label small fw-semibold">Choose Product Photo</label>
-                            <input type="file" name="main_image_file" accept=".jpg,.jpeg,.png,.webp" class="form-control mb-2" data-preview-target="mainImagePreview">
-                            <span class="badge bg-success-subtle text-success d-none mb-2 ad-file-status"></span>
-
-                            <label class="form-label small fw-semibold mt-2">Or Add Image URL</label>
-                            <input type="url" name="main_image_url" value="{{ old('main_image_url', filter_var($product->main_image, FILTER_VALIDATE_URL) ? $product->main_image : '') }}" class="form-control" placeholder="https://example.com/jewellery.jpg" data-url-preview-target="mainImagePreview">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product Autoplay Video (MP4) -->
-                <div class="ad-card mb-4">
-                    <div class="ad-card-header">
-                        <h5 class="mb-0 font-cinzel fw-bold"><i class="fa-solid fa-film text-danger me-2"></i>Product Video MP4 (Optional)</h5>
-                        <small class="text-muted">Plays automatically in product cards & detail view</small>
-                    </div>
-                    <div class="p-3">
-                        <div class="ad-upload-zone">
-                            <div class="ad-preview-box mb-3" style="min-height: 120px;">
-                                <video id="productVideoPreview"
-                                       src="{{ $product->video_url ?? '' }}"
-                                       controls muted playsinline
-                                       class="w-100 rounded {{ $product->video_url ? '' : 'd-none' }}"
-                                       style="max-height: 170px;"></video>
-                                @if(!$product->video_url)
-                                    <small class="text-muted">Optional auto-playing MP4 / WEBM video</small>
-                                @endif
-                            </div>
-
-                            @if($product->video_url)
-                                <div class="form-check mb-2">
-                                    <input class="form-check-input" type="checkbox" name="remove_video" value="1" id="removeVideo">
-                                    <label class="form-check-label small text-danger" for="removeVideo">Remove current video</label>
-                                </div>
-                            @endif
-
-                            <label class="form-label small fw-semibold">Choose MP4 / WEBM Video (Max 15MB)</label>
-                            <input type="file" name="video_file" accept=".mp4,.webm,.mov" class="form-control mb-2" data-video-preview-target="productVideoPreview">
-                            <span class="badge bg-success-subtle text-success d-none mb-2 ad-file-status"></span>
-
-                            <label class="form-label small fw-semibold mt-2">Or Video URL</label>
-                            <input type="url" name="video_url" value="{{ old('video_url', filter_var($product->video_path, FILTER_VALIDATE_URL) ? $product->video_path : '') }}" class="form-control" placeholder="https://example.com/video.mp4">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Additional Photos -->
-                <div class="ad-card mb-4">
-                    <div class="ad-card-header">
-                        <h5 class="mb-0 font-cinzel fw-bold"><i class="fa-solid fa-images text-warning me-2"></i>Additional Photos</h5>
-                    </div>
-                    <div class="p-3">
-                        <div class="ad-upload-zone">
-                            @if($product->exists && $product->images->isNotEmpty())
-                                <div class="d-flex flex-wrap gap-2 mb-3">
-                                    @foreach($product->images as $img)
-                                        <div class="position-relative border rounded p-1 bg-light">
-                                            <img src="{{ $img->image_url }}" alt="Gallery" class="ad-thumb">
-                                            <button type="submit" form="delete-img-{{ $img->id }}" class="btn btn-danger btn-sm position-absolute top-0 end-0 rounded-circle p-0" style="width: 22px; height: 22px;" title="Remove image" onclick="return confirm('Remove this additional image?');">
-                                                <i class="fa-solid fa-xmark" style="font-size: 0.7rem;"></i>
-                                            </button>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            @endif
-
-                            <label class="form-label small fw-semibold">Choose Multiple Gallery Photos</label>
-                            <input id="additionalImagesInput" type="file" name="additional_images[]" multiple accept=".jpg,.jpeg,.png,.webp" class="form-control mb-2">
-                            <span class="badge bg-success-subtle text-success d-none mb-2 ad-file-status"></span>
-                            <div id="additionalImagesPreview" class="d-flex flex-wrap gap-2 mb-3"></div>
-
-                            <label class="form-label small fw-semibold">Or Additional Image URLs (one per line)</label>
-                            <textarea name="additional_image_urls" rows="2" class="form-control" placeholder="https://...">{{ old('additional_image_urls') }}</textarea>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Display & Homepage Placement -->
                 <div class="ad-card mb-4">
                     <div class="ad-card-header">
                         <h5 class="mb-0 font-cinzel fw-bold"><i class="fa-solid fa-toggle-on text-warning me-2"></i>Homepage Sections</h5>
@@ -360,6 +388,44 @@
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('productCrudForm');
+    const hasExistingPhoto = @json((bool) $product->main_image);
+    const hasExistingVideo = @json((bool) $product->video_path);
+
+    if (form) {
+        form.addEventListener('submit', function (e) {
+            const photoFile = document.getElementById('mainImageFileInput');
+            const photoUrl = document.getElementById('mainImageUrlInput');
+            const videoFile = document.getElementById('videoFileInput');
+            const videoUrl = document.getElementById('videoUrlInput');
+            const removeVideo = document.getElementById('removeVideo');
+            const alertBox = document.getElementById('clientMediaAlert');
+            const boxPhoto = document.getElementById('mediaBoxPhoto');
+            const boxVideo = document.getElementById('mediaBoxVideo');
+
+            const hasPhoto = (photoFile && photoFile.files && photoFile.files.length > 0)
+                || (photoUrl && photoUrl.value.trim() !== '')
+                || hasExistingPhoto;
+
+            const removedExisting = removeVideo && removeVideo.checked;
+            const hasVideo = (videoFile && videoFile.files && videoFile.files.length > 0)
+                || (videoUrl && videoUrl.value.trim() !== '')
+                || (hasExistingVideo && !removedExisting);
+
+            if (!hasPhoto && !hasVideo) {
+                e.preventDefault();
+                if (alertBox) alertBox.classList.remove('d-none');
+                if (boxPhoto) boxPhoto.style.boxShadow = '0 0 0 3px rgba(220, 38, 38, 0.35)';
+                if (boxVideo) boxVideo.style.boxShadow = '0 0 0 3px rgba(220, 38, 38, 0.35)';
+                document.getElementById('productMediaRowWrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                if (alertBox) alertBox.classList.add('d-none');
+                if (boxPhoto) boxPhoto.style.boxShadow = '';
+                if (boxVideo) boxVideo.style.boxShadow = '';
+            }
+        });
+    }
+
     const container = document.getElementById('customSpecsContainer');
     const addBtn = document.getElementById('addCustomSpecBtn');
 

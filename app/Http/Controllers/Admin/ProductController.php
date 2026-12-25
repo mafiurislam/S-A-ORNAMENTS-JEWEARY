@@ -145,6 +145,15 @@ class ProductController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $this->validateProduct($request);
+
+        $hasPhoto = $request->hasFile('main_image_file') || !empty($validated['main_image_url']);
+        $hasVideo = $request->hasFile('video_file') || !empty($validated['video_url']);
+        if (!$hasPhoto && !$hasVideo) {
+            return back()
+                ->withInput()
+                ->withErrors(['media_required' => 'Please upload at least one: either a Product Photo or a Product Video (MP4). Additional photos are optional.']);
+        }
+
         $data = $this->extractProductAttributes($request, $validated);
         $data['slug'] = Product::uniqueSlug($data['name']);
 
@@ -178,6 +187,19 @@ class ProductController extends Controller
     public function update(Request $request, Product $product): RedirectResponse
     {
         $validated = $this->validateProduct($request, $product->id);
+
+        $willHavePhoto = $request->hasFile('main_image_file')
+            || !empty($validated['main_image_url'])
+            || !empty($product->main_image);
+        $willHaveVideo = !$request->boolean('remove_video')
+            && ($request->hasFile('video_file') || !empty($validated['video_url']) || !empty($product->video_path));
+
+        if (!$willHavePhoto && !$willHaveVideo) {
+            return back()
+                ->withInput()
+                ->withErrors(['media_required' => 'Please upload or keep at least one: either a Product Photo or a Product Video (MP4). Additional photos are optional.']);
+        }
+
         $data = $this->extractProductAttributes($request, $validated);
         $data['slug'] = Product::uniqueSlug($data['name'], $product->id);
 
