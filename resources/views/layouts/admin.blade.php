@@ -11,7 +11,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/vendor/fontawesome/css/all.min.css') }}">
@@ -22,18 +22,18 @@
     <div id="adSidebarBackdrop" class="ad-sidebar-backdrop"></div>
 
     <div class="ad-wrapper">
-        <!-- Colourful Section-Wise Admin Sidebar -->
+        <!-- Clean Colourful Homepage Section-Wise Sidebar -->
         <aside id="adSidebar" class="ad-sidebar">
             <div class="ad-sidebar-brand">
                 @if($company->logo_url)
                     <img src="{{ $company->logo_url }}" alt="{{ $company->company_name }}" class="rounded bg-white p-1" style="height: 44px; width: 44px; object-fit: contain;">
                 @else
-                    <div class="rounded-circle d-flex align-items-center justify-content-center border border-warning text-warning fw-bold font-cinzel" style="width: 44px; height: 44px;">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center border border-warning text-warning fw-bold font-display-admin" style="width: 44px; height: 44px;">
                         SA
                     </div>
                 @endif
                 <div class="overflow-hidden">
-                    <div class="font-cinzel fw-bold text-truncate" style="color: #F4C452; font-size: 0.96rem; letter-spacing: 0.06em;">
+                    <div class="font-display-admin fw-bold text-truncate" style="color: #FFE08A; font-size: 1rem;">
                         {{ $company->company_name }}
                     </div>
                     <small class="text-white-50 d-block" style="font-size: 0.72rem;">Showroom Admin Studio</small>
@@ -43,85 +43,58 @@
             <nav class="ad-sidebar-nav">
                 <a href="{{ route('admin.dashboard') }}" class="ad-nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                     <span class="ad-nav-icon ad-icon-gold"><i class="fa-solid fa-gauge-high"></i></span>
-                    <span>Dashboard Overview</span>
+                    <span>Dashboard</span>
                 </a>
 
-                <div class="ad-nav-group-label">Homepage Sections</div>
+                <div class="ad-nav-group-label">Website Sections</div>
 
                 <a href="{{ route('admin.settings.company') }}" class="ad-nav-link {{ request()->routeIs('admin.settings.company') ? 'active' : '' }}">
-                    <span class="ad-nav-icon ad-icon-pink"><i class="fa-solid fa-palette"></i></span>
-                    <span>Header, Logo & Theme</span>
+                    <span class="ad-nav-icon ad-icon-pink"><i class="fa-solid fa-gear"></i></span>
+                    <span>Website Settings</span>
                 </a>
 
                 <a href="{{ route('admin.banners.index') }}" class="ad-nav-link {{ request()->routeIs('admin.banners.*') ? 'active' : '' }}">
                     <span class="ad-nav-icon ad-icon-blue"><i class="fa-solid fa-images"></i></span>
-                    <span>Hero Banner Slider</span>
+                    <span>Banner Section</span>
                 </a>
 
                 <a href="{{ route('admin.categories.index') }}" class="ad-nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
                     <span class="ad-nav-icon ad-icon-emerald"><i class="fa-solid fa-layer-group"></i></span>
-                    <span>Categories Section</span>
-                </a>
-
-                <a href="{{ route('admin.products.index', ['section' => 'bestsellers']) }}" class="ad-nav-link {{ request()->fullUrlIs('*section=bestsellers*') ? 'active' : '' }}">
-                    <span class="ad-nav-icon ad-icon-purple"><i class="fa-solid fa-fire"></i></span>
-                    <span>Bestsellers Section</span>
+                    <span>Category Section</span>
                 </a>
 
                 <a href="{{ route('admin.products.index', ['category_slug' => 'bracelets']) }}" class="ad-nav-link {{ request()->fullUrlIs('*category_slug=bracelets*') ? 'active' : '' }}">
                     <span class="ad-nav-icon ad-icon-teal"><i class="fa-solid fa-video"></i></span>
-                    <span>Bracelets (Photo & Video)</span>
+                    <span>Bracelets Section</span>
                 </a>
 
-                <a href="{{ route('admin.showcase.index') }}#discover-special" class="ad-nav-link {{ request()->routeIs('admin.showcase.*') ? 'active' : '' }}">
+                <a href="{{ route('admin.showcase.index', ['tab' => 'discover']) }}" class="ad-nav-link {{ request()->routeIs('admin.showcase.*') && request()->query('tab', 'discover') === 'discover' ? 'active' : '' }}">
                     <span class="ad-nav-icon ad-icon-coral"><i class="fa-solid fa-table-cells-large"></i></span>
                     <span>Discover Special</span>
                 </a>
 
-                <a href="{{ route('admin.products.index', ['section' => 'our_products']) }}" class="ad-nav-link {{ request()->fullUrlIs('*section=our_products*') ? 'active' : '' }}">
-                    <span class="ad-nav-icon ad-icon-gold"><i class="fa-solid fa-gem"></i></span>
-                    <span>Our Products Section</span>
+                <a href="{{ route('admin.products.index', ['section' => 'our_products']) }}" class="ad-nav-link {{ request()->routeIs('admin.products.*') && !request()->fullUrlIs('*category_slug=bracelets*') ? 'active' : '' }}">
+                    <span class="ad-nav-icon ad-icon-purple"><i class="fa-solid fa-gem"></i></span>
+                    <span>Our Products</span>
                 </a>
 
-                <a href="{{ route('admin.showcase.index') }}#explore-collections" class="ad-nav-link">
-                    <span class="ad-nav-icon ad-icon-pink"><i class="fa-solid fa-panorama"></i></span>
+                <a href="{{ route('admin.showcase.index', ['tab' => 'collections']) }}" class="ad-nav-link {{ request()->routeIs('admin.showcase.*') && request()->query('tab') === 'collections' ? 'active' : '' }}">
+                    <span class="ad-nav-icon ad-icon-gold"><i class="fa-solid fa-panorama"></i></span>
                     <span>Explore Collections</span>
-                </a>
-
-                <div class="ad-nav-group-label">All Products & Media</div>
-
-                <a href="{{ route('admin.products.index') }}" class="ad-nav-link {{ (request()->routeIs('admin.products.index') && !request()->hasAny(['section', 'category_slug'])) || request()->routeIs('admin.products.edit') ? 'active' : '' }}">
-                    <span class="ad-nav-icon ad-icon-blue"><i class="fa-solid fa-boxes-stacked"></i></span>
-                    <span>All Products (CRUD)</span>
-                </a>
-
-                <a href="{{ route('admin.products.create') }}" class="ad-nav-link {{ request()->routeIs('admin.products.create') ? 'active' : '' }}">
-                    <span class="ad-nav-icon ad-icon-emerald"><i class="fa-solid fa-plus"></i></span>
-                    <span>Upload Photo / Video</span>
-                </a>
-
-                <a href="{{ route('admin.products.index', ['section' => 'video']) }}" class="ad-nav-link {{ request()->fullUrlIs('*section=video*') ? 'active' : '' }}">
-                    <span class="ad-nav-icon ad-icon-pink"><i class="fa-solid fa-film"></i></span>
-                    <span>All Video Products</span>
-                </a>
-
-                <a href="{{ route('admin.products.new-arrivals') }}" class="ad-nav-link {{ request()->routeIs('admin.products.new-arrivals') ? 'active' : '' }}">
-                    <span class="ad-nav-icon ad-icon-coral"><i class="fa-solid fa-star"></i></span>
-                    <span>New Arrivals</span>
                 </a>
 
                 <div class="ad-nav-group-label">Account</div>
 
                 <a href="{{ route('admin.profile') }}" class="ad-nav-link {{ request()->routeIs('admin.profile') ? 'active' : '' }}">
-                    <span class="ad-nav-icon ad-icon-purple"><i class="fa-solid fa-user-shield"></i></span>
+                    <span class="ad-nav-icon ad-icon-blue"><i class="fa-solid fa-user-shield"></i></span>
                     <span>Admin Profile</span>
                 </a>
 
-                <form action="{{ route('admin.logout') }}" method="POST" class="mt-3 pt-3 border-top border-secondary border-opacity-25">
+                <form action="{{ route('admin.logout') }}" method="POST" class="mt-3 pt-3 border-top border-white border-opacity-25">
                     @csrf
-                    <button type="submit" class="ad-nav-link w-100 border-0 bg-transparent text-danger-emphasis">
+                    <button type="submit" class="ad-nav-link w-100 border-0 bg-transparent text-white">
                         <span class="ad-nav-icon bg-danger"><i class="fa-solid fa-right-from-bracket"></i></span>
-                        <span class="text-danger fw-semibold">Logout</span>
+                        <span>Logout</span>
                     </button>
                 </form>
             </nav>
@@ -135,8 +108,8 @@
                         <i class="fa-solid fa-bars"></i>
                     </button>
                     <div>
-                        <h1 class="h5 mb-0 fw-bold font-cinzel" style="color: #221361;">@yield('page_title', 'Dashboard')</h1>
-                        <small class="text-muted">@yield('page_subtitle', 'Manage S A ORNAMENTS digital catalogue')</small>
+                        <h1 class="h5 mb-0 fw-bold font-display-admin" style="color: #471A6B;">@yield('page_title', 'Dashboard')</h1>
+                        <small class="text-muted">@yield('page_subtitle', 'Manage S A ORNAMENTS website sections')</small>
                     </div>
                 </div>
 
@@ -145,7 +118,7 @@
                         <i class="fa-solid fa-eye me-1"></i> View Live Site
                     </a>
                     <div class="d-none d-sm-flex align-items-center gap-2 bg-light px-3 py-1 rounded-pill border">
-                        <i class="fa-solid fa-circle-user" style="color: #8B2252;"></i>
+                        <i class="fa-solid fa-circle-user" style="color: #7B1E58;"></i>
                         <span class="small fw-semibold">{{ auth()->user()->name }}</span>
                     </div>
                 </div>

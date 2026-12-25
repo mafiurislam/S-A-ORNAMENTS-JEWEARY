@@ -11,8 +11,10 @@ use Illuminate\View\View;
 
 class ShowcaseController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+        $tab = $request->query('tab', 'all');
+
         $discoverSpecial = ShowcaseSection::where('group_key', 'discover_special')
             ->orderBy('sort_order')
             ->orderBy('id')
@@ -23,7 +25,7 @@ class ShowcaseController extends Controller
             ->orderBy('id')
             ->get();
 
-        return view('admin.showcase.index', compact('discoverSpecial', 'exploreCollections'));
+        return view('admin.showcase.index', compact('discoverSpecial', 'exploreCollections', 'tab'));
     }
 
     public function update(Request $request, ShowcaseSection $showcaseSection): RedirectResponse

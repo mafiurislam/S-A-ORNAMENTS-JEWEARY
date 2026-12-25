@@ -212,7 +212,8 @@
             <div class="col-lg-4">
                 <div class="ad-card mb-4">
                     <div class="ad-card-header">
-                        <h5 class="mb-0 font-cinzel fw-bold"><i class="fa-solid fa-camera text-warning me-2"></i>Main Product Image</h5>
+                        <h5 class="mb-0 font-cinzel fw-bold"><i class="fa-solid fa-camera text-warning me-2"></i>Product Photo (Optional)</h5>
+                        <small class="text-muted">Upload a photo, an MP4 video below, or both</small>
                     </div>
                     <div class="p-3">
                         <div class="ad-upload-zone">
@@ -239,7 +240,8 @@
                 <!-- Product Autoplay Video (MP4) -->
                 <div class="ad-card mb-4">
                     <div class="ad-card-header">
-                        <h5 class="mb-0 font-cinzel fw-bold"><i class="fa-solid fa-film text-danger me-2"></i>Product Showcase Video</h5>
+                        <h5 class="mb-0 font-cinzel fw-bold"><i class="fa-solid fa-film text-danger me-2"></i>Product Video MP4 (Optional)</h5>
+                        <small class="text-muted">Plays automatically in product cards & detail view</small>
                     </div>
                     <div class="p-3">
                         <div class="ad-upload-zone">
